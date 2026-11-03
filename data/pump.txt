@@ -1,0 +1,3 @@
+SYNTHETIC EXAMPLE — Pump P-101: An operator reports unusual vibration and noise. A fictional inspection record notes that misalignment and a worn bearing are possible investigation topics. A qualified engineer must assess the actual equipment.
+
+SYNTHETIC EXAMPLE — Pump P-101: A fictional record associates low flow with a blocked inlet strainer or a closed valve. Verify actual conditions against the manufacturer's documentation and site procedures.
