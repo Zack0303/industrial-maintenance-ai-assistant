@@ -80,7 +80,7 @@ Definition of done for each sprint: a demonstrated user outcome, passing appropr
 
 ## Evaluation
 
-Current automated checks cover matching and source display, no-match/empty input, missing or empty document directory, and preventing remote calls when key or evidence is absent. They are functional checks, not evidence of industrial accuracy. Future evaluation should use a versioned set of questions, expected sources and explicit unanswerable cases; report retrieval recall and citation accuracy, and have a qualified engineer assess unsupported or unsafe claims. Compare every change to this baseline before considering real use.
+Run `python3 evaluation/run.py` for a versioned, offline bilingual retrieval baseline. Sixteen author-created synthetic cases include direct wording, paraphrases and unanswerable questions. For answerable questions, top-1 and top-3 measure whether the expected *paragraph* occurs in the first one or three results; for unanswerable questions, correct no-match means no passages returned. See `evaluation/README.md` for the recorded result and limitations. These cases and labels were written by the developer based on the same synthetic texts, have not been reviewed by a maintenance expert, and are not evidence of industrial accuracy. They test retrieval, not model answers, citation faithfulness, or safety.
 
 ## Guide for AI contributors
 
@@ -91,3 +91,11 @@ Read `AGENTS.md` and this README first; inspect existing work and Git status bef
 本地优先的设备维修资料问答原型：选择中文后输入问题，系统检索中文模拟资料，显示原文和文件名。资料为虚构示例，回答必须由合格人员核对，不能作为维修指令。默认不调用网络模型；仅在明确授权费用、设置密钥并勾选后才会发送问题和检索内容。中文使用简单双字匹配，并非语义检索；中文和英文分别检索对应语言的资料，不自动翻译。
 
 当前业务范围是异常描述 → 检索资料 → 展示证据 → 人工审核；工单系统和维修决策尚未接入。当前技术是 Streamlit + 本地文本 + 关键词检索 + 可选远程模型；向量检索、RAG 增强、LangGraph 和 MCP 是未来候选方案，未实现。
+
+## Next learning milestones / 后续学习里程碑
+
+1. **Embeddings / 语义向量检索**：用同一题集比较本地关键词基线与可复现的向量方案；报告模型、数据来源、运行条件与差异，保持离线关键词模式可用。
+2. **LangGraph / 工作流编排**：在有实际多步骤需求时，设计检索、证据判断和人工审核的清晰流程；明确未实现部分。
+3. **MCP / 工具连接**：先构建只读、模拟数据的工具服务并限制权限；真实工单系统接入需另行批准。
+
+进展和验证记录见 `PROGRESS.md`。以上是计划，不代表功能已实现。

@@ -1,0 +1,18 @@
+[
+  {"id":"en-01","language":"en","category":"direct","question":"What could cause pump vibration?","expected_source":"pump.txt","expected_text":"unusual vibration and noise"},
+  {"id":"en-02","language":"en","category":"direct","question":"Why is pump flow low?","expected_source":"pump.txt","expected_text":"low flow"},
+  {"id":"en-03","language":"en","category":"direct","question":"What causes elevated motor temperature?","expected_source":"motor.txt","expected_text":"elevated motor temperature"},
+  {"id":"en-04","language":"en","category":"paraphrase","question":"What might cause shaking and loud sounds on P-101?","expected_source":"pump.txt","expected_text":"unusual vibration and noise"},
+  {"id":"en-05","language":"en","category":"paraphrase","question":"Why is the electric drive overheating?","expected_source":"motor.txt","expected_text":"elevated motor temperature"},
+  {"id":"en-06","language":"en","category":"direct","question":"What is associated with a blocked inlet strainer?","expected_source":"pump.txt","expected_text":"blocked inlet strainer"},
+  {"id":"en-07","language":"en","category":"unanswerable","question":"What is the compressor oil capacity?","expected_source":null,"expected_text":null},
+  {"id":"en-08","language":"en","category":"unanswerable","question":"What is the pump maintenance interval?","expected_source":null,"expected_text":null},
+  {"id":"zh-01","language":"zh","category":"direct","question":"泵为什么会振动？","expected_source":"pump.txt","expected_text":"异常振动和噪声"},
+  {"id":"zh-02","language":"zh","category":"direct","question":"泵流量低有哪些原因？","expected_source":"pump.txt","expected_text":"流量低"},
+  {"id":"zh-03","language":"zh","category":"direct","question":"电机温度升高的可能原因是什么？","expected_source":"motor.txt","expected_text":"电机温度升高"},
+  {"id":"zh-04","language":"zh","category":"paraphrase","question":"P-101抖动很厉害并有响声，怎么回事？","expected_source":"pump.txt","expected_text":"异常振动和噪声"},
+  {"id":"zh-05","language":"zh","category":"paraphrase","question":"驱动装置过热的可能原因？","expected_source":"motor.txt","expected_text":"电机温度升高"},
+  {"id":"zh-06","language":"zh","category":"direct","question":"入口过滤器堵塞和什么现象有关？","expected_source":"pump.txt","expected_text":"入口过滤器堵塞"},
+  {"id":"zh-07","language":"zh","category":"unanswerable","question":"压缩机润滑油容量是多少？","expected_source":null,"expected_text":null},
+  {"id":"zh-08","language":"zh","category":"unanswerable","question":"泵的维修周期是多久？","expected_source":null,"expected_text":null}
+]
