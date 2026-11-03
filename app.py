@@ -3,6 +3,7 @@ import os
 import asyncio
 import streamlit as st
 from qa import retrieve
+from evidence_check import assess_documents
 from llm import generate
 from embeddings import retrieve_semantic, EmbeddingUnavailable
 from workflow_graph import run_graph, WorkflowUnavailable
@@ -18,7 +19,7 @@ TEXT = {
         'empty': 'Enter a question.', 'none': 'No matching evidence found. Add relevant documents or ask a more specific question.',
         'no_key': 'No OPENAI_API_KEY found; showing local evidence.', 'summary': 'Generated summary',
         'failed': 'Remote generation failed; showing local evidence. Check network, model and credentials.',
-        'graph_mcp': 'Include synthetic MCP work orders in the workflow', 'graph_id': 'Workflow equipment ID (e.g. P-101)', 'graph': 'Use LangGraph workflow', 'graph_note': 'Workflow steps', 'review': 'Candidate evidence has not been reviewed.', 'graph_error': 'Workflow retrieval failed. Check your selected search method and dependencies.', 'mcp_title': 'Synthetic work-order lookup (MCP)', 'mcp_id': 'Equipment ID (e.g. P-101)', 'mcp_search': 'Find mock work orders', 'mcp_empty': 'No simulated work orders found.', 'mcp_invalid': 'Use an ID like P-101.', 'mcp_error': 'Mock MCP service is unavailable. Check the installation.', 'evidence': 'Retrieved evidence', 'score': 'similarity / keyword score', 'method': 'Search method', 'keyword': 'Keyword', 'semantic': 'Local embeddings', 'semantic_warning': 'Semantic search returns nearest passages even if they do not answer the question. Review evidence carefully.', 'error': 'Could not read the local documents:'},
+        'unverified': 'Candidate documents are unverified. A matching clue does not establish an answer; qualified human review is required.', 'missing_clue': 'The retrieved documents contain no explicit maintenance-interval clue. They may not answer the question; remote summary is paused. Check the sources or seek more information.', 'graph_mcp': 'Include synthetic MCP work orders in the workflow', 'graph_id': 'Workflow equipment ID (e.g. P-101)', 'graph': 'Use LangGraph workflow', 'graph_note': 'Workflow steps', 'review': 'Candidate evidence has not been reviewed.', 'graph_error': 'Workflow retrieval failed. Check your selected search method and dependencies.', 'mcp_title': 'Synthetic work-order lookup (MCP)', 'mcp_id': 'Equipment ID (e.g. P-101)', 'mcp_search': 'Find mock work orders', 'mcp_empty': 'No simulated work orders found.', 'mcp_invalid': 'Use an ID like P-101.', 'mcp_error': 'Mock MCP service is unavailable. Check the installation.', 'evidence': 'Retrieved evidence', 'score': 'similarity / keyword score', 'method': 'Search method', 'keyword': 'Keyword', 'semantic': 'Local embeddings', 'semantic_warning': 'Semantic search returns nearest passages even if they do not answer the question. Review evidence carefully.', 'error': 'Could not read the local documents:'},
     'zh': {
         'title': '设备维修文档助手',
         'caption': '本原型仅使用模拟示例。证据须由合格人员审核；请勿将其作为维修操作指令。',
@@ -27,7 +28,7 @@ TEXT = {
         'empty': '请输入问题。', 'none': '没有找到匹配的资料。请补充相关文档或提出更具体的问题。',
         'no_key': '未检测到 OPENAI_API_KEY；显示本地证据。', 'summary': '生成的摘要',
         'failed': '远程生成失败，现显示本地证据。请检查网络、模型和密钥。',
-        'graph_mcp': '在工作流中查询模拟 MCP 工单', 'graph_id': '工作流设备编号（例如 P-101）', 'graph': '使用 LangGraph 工作流', 'graph_note': '工作流步骤', 'review': '候选证据尚未经过人工审核。', 'graph_error': '工作流检索失败，请检查所选方法和依赖。', 'mcp_title': '模拟工单查询（MCP）', 'mcp_id': '设备编号（例如 P-101）', 'mcp_search': '查询模拟工单', 'mcp_empty': '没有找到模拟工单。', 'mcp_invalid': '请输入 P-101 这样的编号。', 'mcp_error': '模拟 MCP 服务不可用，请检查安装。', 'evidence': '检索到的证据', 'score': '相似度 / 关键词匹配分数', 'method': '检索方法', 'keyword': '关键词', 'semantic': '本地向量', 'semantic_warning': '向量搜索会返回最相近的段落，即使其中没有答案。请仔细核对证据。', 'error': '无法读取本地文档：'},
+        'unverified': '候选文档尚未验证。出现相关线索不代表已有答案，仍须由合格人员审核。', 'missing_clue': '检索到的文档没有明确的维修周期线索，可能无法回答问题；已暂停远程摘要。请核对资料或补充信息。', 'graph_mcp': '在工作流中查询模拟 MCP 工单', 'graph_id': '工作流设备编号（例如 P-101）', 'graph': '使用 LangGraph 工作流', 'graph_note': '工作流步骤', 'review': '候选证据尚未经过人工审核。', 'graph_error': '工作流检索失败，请检查所选方法和依赖。', 'mcp_title': '模拟工单查询（MCP）', 'mcp_id': '设备编号（例如 P-101）', 'mcp_search': '查询模拟工单', 'mcp_empty': '没有找到模拟工单。', 'mcp_invalid': '请输入 P-101 这样的编号。', 'mcp_error': '模拟 MCP 服务不可用，请检查安装。', 'evidence': '检索到的证据', 'score': '相似度 / 关键词匹配分数', 'method': '检索方法', 'keyword': '关键词', 'semantic': '本地向量', 'semantic_warning': '向量搜索会返回最相近的段落，即使其中没有答案。请仔细核对证据。', 'error': '无法读取本地文档：'},
 }
 st.set_page_config(page_title='Maintenance document assistant')
 language = st.selectbox('Language / 语言', ['English', '中文'])
@@ -76,7 +77,12 @@ if st.button(t['search']):
                 if not use_graph or result['status'] == 'no_evidence':
                     st.info(t['none'])
             else:
-                if use_llm:
+                hint = assess_documents(question, passages)
+                if hint.block_generation:
+                    st.warning(t['missing_clue'])
+                else:
+                    st.info(t['unverified'])
+                if use_llm and not hint.block_generation:
                     key = os.getenv('OPENAI_API_KEY', '')
                     if not key:
                         st.warning(t['no_key'])
