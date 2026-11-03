@@ -26,6 +26,13 @@ class QATests(unittest.TestCase):
         self.assertEqual(retrieve('pump', self.root / 'missing'), [])
         self.assertEqual(retrieve('pump', tempfile.mkdtemp(dir=self.root)), [])
 
+    def test_chinese_keyword_search(self):
+        (self.root / 'zh.txt').write_text('模拟示例：泵出现异常振动和噪声。', encoding='utf-8')
+        results = retrieve('泵为什么会振动', self.root)
+        self.assertEqual(results[0].source, 'zh.txt')
+        self.assertIn('振动', results[0].text)
+        self.assertEqual(retrieve('压缩机泄漏', self.root), [])
+
     def test_llm_needs_key_and_evidence_before_network(self):
         with self.assertRaises(ValueError):
             generate('pump', retrieve('pump', self.root), '')

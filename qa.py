@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 
-TOKEN = re.compile(r"[a-z0-9]+", re.I)
+TOKEN = re.compile(r"[a-z0-9]+|[\u4e00-\u9fff]+", re.I)
 STOP = frozenset('a an and are as at be by can do does for from how i in is it of on or should that the this to what when with'.split())
 
 @dataclass(frozen=True)
@@ -14,7 +14,13 @@ class Passage:
 
 
 def tokens(text):
-    return [t for t in TOKEN.findall(text.lower()) if t not in STOP]
+    result = []
+    for token in TOKEN.findall(text.lower()):
+        if '\u4e00' <= token[0] <= '\u9fff':
+            result.extend(token[i:i + 2] for i in range(len(token) - 1))
+        elif token not in STOP:
+            result.append(token)
+    return result
 
 
 def retrieve(question, directory, limit=3):

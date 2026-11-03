@@ -52,7 +52,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Enter `pump vibration` and select **Search**. The result includes a synthetic pump paragraph and its filename. Try `compressor` for the no-evidence branch. Retrieval is English token matching; unrelated shared words can produce imperfect matches and synonyms are not understood. No source found means no generation.
+Choose **English** or **中文**. Enter `pump vibration` in English or `泵为什么会振动` in Chinese and select **Search / 搜索**. Each language searches its own synthetic documents. The result includes a synthetic pump paragraph and its filename. Try `compressor` for the no-evidence branch. Retrieval uses English word overlap or simple Chinese two-character overlap; unrelated shared words can produce imperfect matches and synonyms are not understood. No source found means no generation.
 
 Run tests without third-party dependencies:
 
@@ -85,3 +85,9 @@ Current automated checks cover matching and source display, no-match/empty input
 ## Guide for AI contributors
 
 Read `AGENTS.md` and this README first; inspect existing work and Git status before edits. Entry points: `app.py` (UI), `qa.py` (retrieval), `llm.py` (optional remote call), `data/` (synthetic examples), `tests/` (offline tests). Preserve local-first behavior, source visibility and the human decision boundary. Do not claim target components exist. Run the tests, update diagrams when behavior changes, and describe limitations and verification honestly. See `docs/` for the business, architecture and roadmap notes.
+
+## 中文说明 / Chinese guide
+
+本地优先的设备维修资料问答原型：选择中文后输入问题，系统检索中文模拟资料，显示原文和文件名。资料为虚构示例，回答必须由合格人员核对，不能作为维修指令。默认不调用网络模型；仅在明确授权费用、设置密钥并勾选后才会发送问题和检索内容。中文使用简单双字匹配，并非语义检索；中文和英文分别检索对应语言的资料，不自动翻译。
+
+当前业务范围是异常描述 → 检索资料 → 展示证据 → 人工审核；工单系统和维修决策尚未接入。当前技术是 Streamlit + 本地文本 + 关键词检索 + 可选远程模型；向量检索、RAG 增强、LangGraph 和 MCP 是未来候选方案，未实现。
