@@ -1,6 +1,6 @@
 # Industrial Maintenance AI Assistant
 
-A local-first learning prototype that helps a maintenance engineer find relevant document passages. Sprint 0 + 1 delivers a small vertical slice: synthetic text → keyword or optional local embedding retrieval → source-labelled evidence, with optional LangGraph workflow and remote LLM summarization. An independent local MCP mock supplies fictional work-order observations. **This is not a diagnostic or repair authority.** A qualified person must verify evidence and follow site procedures and manufacturer documentation.
+A local-first learning prototype that helps a maintenance engineer find relevant document passages. Sprint 0 + 1 delivers a small vertical slice: synthetic text → keyword or optional local embedding retrieval → source-labelled evidence, with optional LangGraph workflow and remote LLM summarization. An optional LangGraph node calls a local MCP mock for fictional work-order observations. **This is not a diagnostic or repair authority.** A qualified person must verify evidence and follow site procedures and manufacturer documentation.
 
 ## Business process
 
@@ -8,7 +8,9 @@ A local-first learning prototype that helps a maintenance engineer find relevant
 flowchart TD
     A[Operator reports equipment abnormality] --> B[Technician records equipment and symptoms]
     B --> C[Search available maintenance documents]
+    B --> W[Optionally inspect simulated work orders]
     C --> D{Relevant evidence sufficient?}
+    W --> D
     D -->|No| E[Collect information or escalate to engineer]
     E --> B
     D -->|Yes| F[Prepare evidence and possible summary]
@@ -16,7 +18,7 @@ flowchart TD
     G --> H[Human decides next action under site procedures]
 ```
 
-This prototype implements document search and evidence display only; escalation and decisions remain human activities. Work orders are not connected.
+This prototype searches synthetic documents and, optionally, fictional mock work orders; escalation and decisions remain human activities. No real work-order system is connected.
 
 ## Technical architecture: current and target
 
@@ -26,7 +28,8 @@ flowchart LR
       U[User / Streamlit] --> G[Optional LangGraph workflow]
       G --> K[Keyword or optional local embeddings]
       U --> K
-      U --> MC[Local MCP client]
+      G -. optional mock lookup .-> MC[Local MCP client]
+      U -. separate lookup .-> MC
       MC --> MS[Read-only fictional work-order tool]
       T[Local synthetic text] --> K
       K --> E[Candidate evidence and filenames]
@@ -57,9 +60,9 @@ python scripts/download_embedding_model.py  # skip if the local model is already
 streamlit run app.py
 ```
 
-Choose **English** or **中文**. Enter `pump vibration` in English or `泵为什么会振动` in Chinese and select **Search / 搜索**. Each language searches its own synthetic documents. The result includes a synthetic pump paragraph and its filename. Try `compressor` for the no-evidence branch. Retrieval uses English word overlap or simple Chinese two-character overlap; unrelated shared words can produce imperfect matches and synonyms are not understood. No source found means no generation. Optional LangGraph shows validation, retrieval and routing steps; its candidates remain unreviewed. The MCP panel separately looks up fictional work orders using a local stdio process; it is not connected to the graph or a real system.
+Choose **English** or **中文**. Enter `pump vibration` in English or `泵为什么会振动` in Chinese and select **Search / 搜索**. Each language searches its own synthetic documents. The result includes a synthetic pump paragraph and its filename. Try `compressor` for the no-evidence branch. Retrieval uses English word overlap or simple Chinese two-character overlap; unrelated shared words can produce imperfect matches and synonyms are not understood. No source found means no generation. Optional LangGraph shows validation, retrieval and routing steps; its candidates remain unreviewed. In graph mode, optionally check the MCP work-order box and enter an equipment ID such as `P-101` to display fictional work orders alongside document evidence. The independent MCP panel remains available. There is no real work-order system.
 
-Run tests without third-party dependencies:
+Run all tests in the full environment (optional integrations are skipped if dependencies are missing):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -78,8 +81,8 @@ Default operation requires no key and makes no model API call. Only after you ex
 | Stage | Scope and acceptance |
 |---|---|
 | Sprint 0 + 1, current | Initialize repository, document business and architecture, search synthetic passages, show sources, no-match and missing-key handling, tests. |
-| Next | Expand and independently review the evaluation set; assess answerability, unsupported answers and citation correctness. Explore LangGraph and a synthetic read-only MCP tool. |
-| Later | Improve chunking and embeddings against the baseline; add citation validation only if evaluation shows value. Consider LangGraph for justified multi-step workflows and MCP for controlled, read-only integrations. Add access controls, audit and data governance before real data. |
+| Next | Expand and independently review the evaluation set; assess answerability, unsupported answers and citation correctness. Extend evaluation of answerability, citations, and partial source failures. |
+| Later | Improve chunking and embeddings against the baseline; add citation validation only if evaluation shows value. Extend LangGraph and MCP only for justified workflows and controlled, read-only integrations. Add access controls, audit and data governance before real data. |
 
 Definition of done for each sprint: a demonstrated user outcome, passing appropriate tests, reviewed data provenance and security boundaries, updated backlog, and both diagrams checked against actual behavior. Target components must stay visibly distinct from delivered functionality.
 
@@ -95,15 +98,15 @@ Read `AGENTS.md` and this README first; inspect existing work and Git status bef
 
 本地优先的设备维修资料问答原型：选择中文后输入问题，系统检索中文模拟资料，显示原文和文件名。资料为虚构示例，回答必须由合格人员核对，不能作为维修指令。默认不调用网络模型；仅在明确授权费用、设置密钥并勾选后才会发送问题和检索内容。中文使用简单双字匹配，并非语义检索；中文和英文分别检索对应语言的资料，不自动翻译。
 
-当前业务范围是异常描述 → 检索资料 → 展示证据 → 人工审核；工单系统和维修决策尚未接入。当前技术是 Streamlit + 本地文本 + 关键词检索 + 可选本地向量检索 + 可选 LangGraph 流程 + 独立的模拟 MCP 工单查询 + 可选远程模型；LangGraph 和 MCP 尚未相互连接，引用自动校验尚未实现。向量模式会返回最相近段落，即使资料没有答案。
+当前业务范围是异常描述 → 检索模拟文档及可选模拟工单 → 分别展示候选证据 → 人工审核；真实工单系统和维修决策尚未接入。当前技术包括 Streamlit、本地关键词与向量检索、LangGraph 流程、模拟 MCP 工单查询及可选远程模型。LangGraph 可选择调用 MCP；引用自动校验尚未实现。向量模式会返回最相近段落，即使资料没有答案。
 
 ## Next learning milestones / 后续学习里程碑
 
 1. **Embeddings / 语义向量检索**：已实现本地可选检索，并在同一模拟题集比较；模型安装和结果见 `EMBEDDINGS.md`。
 2. **LangGraph / 工作流编排**：已实现输入检查、检索和有无候选证据的分支，供学习流程状态；候选结果仍需人工审核。
-3. **MCP / 工具连接**：已实现本地只读模拟工单工具及独立界面查询；尚未连接工作流或真实工单系统。
+3. **MCP / 工具连接**：已实现本地只读模拟工单工具，支持独立查询及在 LangGraph 中调用；尚未连接真实工单系统。
 
-进展和验证记录见 `PROGRESS.md`。后续需评估证据充分性及流程和工具的集成。
+进展和验证记录见 `PROGRESS.md`。后续需评估证据充分性、来源一致性及更复杂的错误场景。
 
 ## Learning cases / 学习案例
 

@@ -1,5 +1,6 @@
-"""Optional local deterministic LangGraph evidence workflow; no model or tools."""
+"""Optional local LangGraph evidence workflow and synthetic MCP lookup."""
 from pathlib import Path
+import asyncio
 from typing import Callable, List, TypedDict
 
 from qa import Passage, retrieve
@@ -16,6 +17,9 @@ class WorkflowState(TypedDict, total=False):
     status: str
     review_status: str
     steps: List[str]
+    equipment_id: str
+    work_order_status: str
+    work_orders: list
 
 
 def _validate(state):
@@ -57,23 +61,54 @@ def run_direct(question, language, data_root, retriever: Callable = retrieve):
     return state
 
 
-def run_graph(question, language, data_root, retriever: Callable = retrieve):
-    """Run actual LangGraph locally. Returned candidates have not been reviewed."""
+def _lookup_work_orders(state, lookup_fn):
+    # Separate document and tool status: an unavailable tool is not an empty lookup.
+    try:
+        response = asyncio.run(lookup_fn(state['equipment_id']))
+        result = response['result']
+        if result['status'] == 'invalid_input':
+            status, records = 'invalid_input', []
+        elif result['status'] == 'ok' and isinstance(result['records'], list):
+            records = result['records']
+            status = 'ok' if records else 'no_records'
+        else:
+            raise ValueError('Unexpected MCP result')
+    except Exception:
+        status, records = 'error', []
+    return {'work_order_status': status, 'work_orders': records,
+            'steps': state['steps'] + ['mcp_work_orders']}
+
+
+def run_graph(question, language, data_root, retriever: Callable = retrieve,
+              equipment_id=None, lookup_fn=None):
+    """Run graph. Set equipment_id to explicitly request synthetic MCP lookup.
+
+    The MCP result is a separate, untrusted candidate source; document status and
+    review_status are unchanged by tool availability. No lookup occurs by default.
+    """
     try:
         from langgraph.graph import END, START, StateGraph
         from langsmith import tracing_context
     except ImportError as exc:
         raise WorkflowUnavailable('Install requirements-langgraph.txt to use the graph workflow.') from exc
+    if lookup_fn is None and equipment_id is not None:
+        from mock_mcp.client import lookup as lookup_fn
     builder = StateGraph(WorkflowState)
     builder.add_node('validate', _validate)
     builder.add_node('retrieve', lambda state: _retrieve(state, Path(data_root), retriever))
     for status in ('error', 'candidates', 'no_evidence'):
         builder.add_node(status, lambda state, result=status: _finish(state, result))
-        builder.add_edge(status, END)
+        builder.add_conditional_edges(status, lambda state: 'mcp_work_orders' if state.get('equipment_id') is not None else END)
+    if equipment_id is not None:
+        builder.add_node('mcp_work_orders', lambda state: _lookup_work_orders(state, lookup_fn))
+        builder.add_edge('mcp_work_orders', END)
     builder.add_edge(START, 'validate')
     builder.add_conditional_edges('validate', lambda state: 'retrieve' if state['status'] == 'valid' else END)
     builder.add_conditional_edges('retrieve', _route)
     graph = builder.compile()
     # Suppress tracing even if a developer's environment enables LangSmith.
     with tracing_context(enabled=False):
-        return graph.invoke({'question': question, 'language': language})
+        initial = {'question': question, 'language': language}
+        if equipment_id is not None:
+            initial['equipment_id'] = equipment_id
+        return graph.invoke(initial)

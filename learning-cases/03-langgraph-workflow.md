@@ -33,6 +33,6 @@ python -c "from pathlib import Path; from workflow_graph import run_direct,run_g
 - 检索报错和无证据是不同分支；空输入停在输入检查；中文问题检索 `data/zh`。
 - 询问泵维修周期时仍有候选资料，虽然资料不包含周期：有候选资料不等于证据充分。
 
-The graph uses no remote model, MCP, persistence, interrupt, or actual in-app human approval. Human review happens outside this flow; `not_reviewed` is a label, not a completed review. The cases are synthetic and do not validate real maintenance behavior.
+This comparison invokes the graph without MCP; the graph can now optionally call the mock MCP tool. The graph uses no remote model, persistence, interrupt, or actual in-app human approval. Human review happens outside this flow; `not_reviewed` is a label, not a completed review. The cases are synthetic and do not validate real maintenance behavior.
 
-这个图不调用远程模型，也没有 MCP、持久化、中断恢复或系统内人工审批。人工审核发生在流程之外；`not_reviewed` 是标记，不表示已完成审核。模拟案例不能验证真实维修行为。
+这个对比未调用 MCP；现在工作流可选调用模拟 MCP。该图不调用远程模型，也没有持久化、中断恢复或系统内人工审批。人工审核发生在流程之外；`not_reviewed` 是标记，不表示已完成审核。模拟案例不能验证真实维修行为。

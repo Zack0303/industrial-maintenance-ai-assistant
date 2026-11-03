@@ -18,7 +18,7 @@ TEXT = {
         'empty': 'Enter a question.', 'none': 'No matching evidence found. Add relevant documents or ask a more specific question.',
         'no_key': 'No OPENAI_API_KEY found; showing local evidence.', 'summary': 'Generated summary',
         'failed': 'Remote generation failed; showing local evidence. Check network, model and credentials.',
-        'graph': 'Use LangGraph workflow', 'graph_note': 'Workflow steps', 'review': 'Candidate evidence has not been reviewed.', 'graph_error': 'Workflow retrieval failed. Check your selected search method and dependencies.', 'mcp_title': 'Synthetic work-order lookup (MCP)', 'mcp_id': 'Equipment ID (e.g. P-101)', 'mcp_search': 'Find mock work orders', 'mcp_empty': 'No simulated work orders found.', 'mcp_invalid': 'Use an ID like P-101.', 'mcp_error': 'Mock MCP service is unavailable. Check the installation.', 'evidence': 'Retrieved evidence', 'score': 'similarity / keyword score', 'method': 'Search method', 'keyword': 'Keyword', 'semantic': 'Local embeddings', 'semantic_warning': 'Semantic search returns nearest passages even if they do not answer the question. Review evidence carefully.', 'error': 'Could not read the local documents:'},
+        'graph_mcp': 'Include synthetic MCP work orders in the workflow', 'graph_id': 'Workflow equipment ID (e.g. P-101)', 'graph': 'Use LangGraph workflow', 'graph_note': 'Workflow steps', 'review': 'Candidate evidence has not been reviewed.', 'graph_error': 'Workflow retrieval failed. Check your selected search method and dependencies.', 'mcp_title': 'Synthetic work-order lookup (MCP)', 'mcp_id': 'Equipment ID (e.g. P-101)', 'mcp_search': 'Find mock work orders', 'mcp_empty': 'No simulated work orders found.', 'mcp_invalid': 'Use an ID like P-101.', 'mcp_error': 'Mock MCP service is unavailable. Check the installation.', 'evidence': 'Retrieved evidence', 'score': 'similarity / keyword score', 'method': 'Search method', 'keyword': 'Keyword', 'semantic': 'Local embeddings', 'semantic_warning': 'Semantic search returns nearest passages even if they do not answer the question. Review evidence carefully.', 'error': 'Could not read the local documents:'},
     'zh': {
         'title': '设备维修文档助手',
         'caption': '本原型仅使用模拟示例。证据须由合格人员审核；请勿将其作为维修操作指令。',
@@ -27,7 +27,7 @@ TEXT = {
         'empty': '请输入问题。', 'none': '没有找到匹配的资料。请补充相关文档或提出更具体的问题。',
         'no_key': '未检测到 OPENAI_API_KEY；显示本地证据。', 'summary': '生成的摘要',
         'failed': '远程生成失败，现显示本地证据。请检查网络、模型和密钥。',
-        'graph': '使用 LangGraph 工作流', 'graph_note': '工作流步骤', 'review': '候选证据尚未经过人工审核。', 'graph_error': '工作流检索失败，请检查所选方法和依赖。', 'mcp_title': '模拟工单查询（MCP）', 'mcp_id': '设备编号（例如 P-101）', 'mcp_search': '查询模拟工单', 'mcp_empty': '没有找到模拟工单。', 'mcp_invalid': '请输入 P-101 这样的编号。', 'mcp_error': '模拟 MCP 服务不可用，请检查安装。', 'evidence': '检索到的证据', 'score': '相似度 / 关键词匹配分数', 'method': '检索方法', 'keyword': '关键词', 'semantic': '本地向量', 'semantic_warning': '向量搜索会返回最相近的段落，即使其中没有答案。请仔细核对证据。', 'error': '无法读取本地文档：'},
+        'graph_mcp': '在工作流中查询模拟 MCP 工单', 'graph_id': '工作流设备编号（例如 P-101）', 'graph': '使用 LangGraph 工作流', 'graph_note': '工作流步骤', 'review': '候选证据尚未经过人工审核。', 'graph_error': '工作流检索失败，请检查所选方法和依赖。', 'mcp_title': '模拟工单查询（MCP）', 'mcp_id': '设备编号（例如 P-101）', 'mcp_search': '查询模拟工单', 'mcp_empty': '没有找到模拟工单。', 'mcp_invalid': '请输入 P-101 这样的编号。', 'mcp_error': '模拟 MCP 服务不可用，请检查安装。', 'evidence': '检索到的证据', 'score': '相似度 / 关键词匹配分数', 'method': '检索方法', 'keyword': '关键词', 'semantic': '本地向量', 'semantic_warning': '向量搜索会返回最相近的段落，即使其中没有答案。请仔细核对证据。', 'error': '无法读取本地文档：'},
 }
 st.set_page_config(page_title='Maintenance document assistant')
 language = st.selectbox('Language / 语言', ['English', '中文'])
@@ -39,6 +39,8 @@ method = st.selectbox(t['method'], [t['keyword'], t['semantic']])
 if method == t['semantic']:
     st.info(t['semantic_warning'])
 use_graph = st.checkbox(t['graph'], value=False)
+include_mcp = st.checkbox(t['graph_mcp'], value=False) if use_graph else False
+workflow_equipment = st.text_input(t['graph_id'], value='P-101') if include_mcp else None
 question = st.text_input(t['question'], placeholder=t['placeholder'])
 use_llm = st.checkbox(t['remote'], value=False)
 if st.button(t['search']):
@@ -48,18 +50,31 @@ if st.button(t['search']):
         try:
             search = retrieve_semantic if method == t['semantic'] else retrieve
             if use_graph:
-                result = run_graph(question, lang, DATA, retriever=search)
+                result = run_graph(question, lang, DATA, retriever=search, equipment_id=workflow_equipment)
                 st.caption(t['graph_note'] + ': ' + ' → '.join(result['steps']))
                 if result['status'] == 'error':
                     st.error(t['graph_error'])
-                    st.stop()
                 passages = result['passages']
                 if passages:
                     st.info(t['review'])
+                if include_mcp:
+                    st.subheader(t['mcp_title'])
+                    tool_status = result.get('work_order_status')
+                    if tool_status == 'error':
+                        st.error(t['mcp_error'])
+                    elif tool_status == 'invalid_input':
+                        st.warning(t['mcp_invalid'])
+                    elif tool_status == 'no_records':
+                        st.info(t['mcp_empty'])
+                    elif tool_status == 'ok':
+                        for record in result['work_orders']:
+                            st.json(record)
+                        st.info(t['review'])
             else:
                 passages = search(question, DATA / 'zh' if lang == 'zh' else DATA)
             if not passages:
-                st.info(t['none'])
+                if not use_graph or result['status'] == 'no_evidence':
+                    st.info(t['none'])
             else:
                 if use_llm:
                     key = os.getenv('OPENAI_API_KEY', '')

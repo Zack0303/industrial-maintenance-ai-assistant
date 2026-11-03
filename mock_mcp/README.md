@@ -1,8 +1,8 @@
 # Local mock MCP work orders / 本地 MCP 模拟工单
 
-This is a separate local learning example, **available as a separate lookup in Streamlit; not connected to LangGraph**. It uses the official MCP Python SDK v1.30.0 and a stdio subprocess. There is exactly one read-only lookup tool and two hand-authored fictional observations held in memory. It never accesses an actual work-order database, opens an MCP network listener, or provides repair instructions. Human judgment is still required. Read-only means this implementation exposes no write tool; it is not an operating-system isolation guarantee.
+This is a separate local learning example, **available in Streamlit separately or as an optional LangGraph step**. It uses the official MCP Python SDK v1.30.0 and a stdio subprocess. There is exactly one read-only lookup tool and two hand-authored fictional observations held in memory. It never accesses an actual work-order database, opens an MCP network listener, or provides repair instructions. Human judgment is still required. Read-only means this implementation exposes no write tool; it is not an operating-system isolation guarantee.
 
-这是一个独立的本地学习示例，**已作为独立查询接入 Streamlit，尚未连接 LangGraph**。使用官方 MCP Python SDK v1.30.0，通过标准输入输出连接子进程。服务只提供一个只读查询工具，数据是内存中的两条虚构观察记录；不会访问真实工单系统、监听网络或提供维修操作指令。仍需人工判断。“只读”表示本实现没有提供写入工具，并不意味着操作系统级隔离。
+这是一个独立的本地学习示例，**已支持 Streamlit 独立查询，也可作为 LangGraph 的可选步骤**。使用官方 MCP Python SDK v1.30.0，通过标准输入输出连接子进程。服务只提供一个只读查询工具，数据是内存中的两条虚构观察记录；不会访问真实工单系统、监听网络或提供维修操作指令。仍需人工判断。“只读”表示本实现没有提供写入工具，并不意味着操作系统级隔离。
 
 ## Run / 运行
 

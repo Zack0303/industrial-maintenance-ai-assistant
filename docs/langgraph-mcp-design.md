@@ -1,6 +1,6 @@
 # LangGraph + MCP: proposed learning design / 学习设计草案
 
-**Status: initial LangGraph workflow and independent mock MCP lookup implemented.** The README architecture describes what is delivered. The graph and mock MCP lookup are not yet connected to each other; no real work-order integration or in-app human approval exists. The synthetic examples are not maintenance advice. / **状态：初步 LangGraph 流程及独立 MCP 模拟查询已实现，二者尚未互联；没有真实工单接入或系统内审批。**
+**Status: LangGraph can optionally call the local mock MCP lookup.** Document and tool results remain separate. No real work-order integration or in-app human approval exists. / **状态：LangGraph 可选调用本地 MCP 模拟查询，文档和工单结果分别保留；没有真实工单接入或系统内审批。**
 
 ## Why two technologies? / 两种技术各解决什么？
 
@@ -21,7 +21,8 @@ flowchart TD
     E -->|No| N[No evidence found; request more information]
     E -->|Yes| S[Display passages + source IDs for human review]
     S --> H[Human judges relevance and decides next step]
-    M[Later: optional read-only mock MCP work-order lookup] -. separate source .-> S
+    S -. optional .-> M[Read-only mock MCP work-order lookup]
+    M --> H
 ```
 
 **A hit is not proof the source answers the question.** The current `en-08` asks for a pump maintenance interval, but keyword retrieval returns pump text that contains no interval. The workflow must label passages as candidates and require review even when there is a match. Start with an empty/nonempty branch rather than claim a score threshold measures confidence; evaluate any future relevance/answerability classifier separately.
