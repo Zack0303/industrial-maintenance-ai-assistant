@@ -8,11 +8,11 @@ sys.path.insert(0, str(ROOT))
 from qa import retrieve  # noqa: E402
 
 
-def evaluate(cases, data_root):
+def evaluate(cases, data_root, retriever=retrieve):
     rows = []
     for case in cases:
         path = data_root / 'zh' if case['language'] == 'zh' else data_root
-        passages = retrieve(case['question'], path, limit=3)
+        passages = retriever(case['question'], path, limit=3)
         expected = case['expected_source']
         def matches(p):
             return p.source == expected and case['expected_text'] in p.text

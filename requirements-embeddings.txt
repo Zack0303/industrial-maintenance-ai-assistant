@@ -1,0 +1,5 @@
+# Optional local semantic retrieval; Apple Silicon ONNX model.
+numpy>=1.26,<2
+onnxruntime>=1.17,<1.20
+tokenizers>=0.19,<0.22
+huggingface-hub>=0.24,<1
