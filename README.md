@@ -1,6 +1,6 @@
 # Industrial Maintenance AI Assistant
 
-A local-first learning prototype that helps a maintenance engineer find relevant document passages. Sprint 0 + 1 delivers a small vertical slice: synthetic text → keyword or optional local embedding retrieval → source-labelled evidence, with optional remote LLM summarization. **This is not a diagnostic or repair authority.** A qualified person must verify evidence and follow site procedures and manufacturer documentation.
+A local-first learning prototype that helps a maintenance engineer find relevant document passages. Sprint 0 + 1 delivers a small vertical slice: synthetic text → keyword or optional local embedding retrieval → source-labelled evidence, with optional LangGraph workflow and remote LLM summarization. An independent local MCP mock supplies fictional work-order observations. **This is not a diagnostic or repair authority.** A qualified person must verify evidence and follow site procedures and manufacturer documentation.
 
 ## Business process
 
@@ -23,7 +23,11 @@ This prototype implements document search and evidence display only; escalation 
 ```mermaid
 flowchart LR
     subgraph Current[Current: Sprint 0 + 1]
-      U[User / Streamlit] --> K[Keyword or optional local embeddings]
+      U[User / Streamlit] --> G[Optional LangGraph workflow]
+      G --> K[Keyword or optional local embeddings]
+      U --> K
+      U --> MC[Local MCP client]
+      MC --> MS[Read-only fictional work-order tool]
       T[Local synthetic text] --> K
       K --> E[Candidate evidence and filenames]
       E --> U
@@ -32,10 +36,10 @@ flowchart LR
     end
     subgraph Target[Possible future: not implemented]
       D[Approved documents] --> I[Chunking and scalable search index]
-      Q[User] --> R[RAG retrieval and citations]
+      Q[User] --> R[Improved RAG and citation checking]
       I --> R
-      R --> O[Optional orchestration: LangGraph]
-      O --> M[Optional MCP integrations]
+      R --> O[Integrated multi-step workflow]
+      O --> M[Controlled MCP integrations]
       M --> W[Authorized work-order system]
       O --> V[Evidence evaluation and human review]
     end
@@ -43,21 +47,22 @@ flowchart LR
 
 ## Run locally
 
-Requires Python 3.9+ and internet access for the one-time dependency installation. From this directory:
+The base app supports Python 3.9+. For all learning features including MCP, use Python 3.10+ (tested with Python 3.12) and internet access for the one-time dependency installation. From this directory:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+python3.12 -m venv .venv-full
+source .venv-full/bin/activate
+python -m pip install -r requirements.txt -r requirements-embeddings.txt -r requirements-langgraph.txt -r requirements-mcp.txt
+python scripts/download_embedding_model.py  # skip if the local model is already present
 streamlit run app.py
 ```
 
-Choose **English** or **中文**. Enter `pump vibration` in English or `泵为什么会振动` in Chinese and select **Search / 搜索**. Each language searches its own synthetic documents. The result includes a synthetic pump paragraph and its filename. Try `compressor` for the no-evidence branch. Retrieval uses English word overlap or simple Chinese two-character overlap; unrelated shared words can produce imperfect matches and synonyms are not understood. No source found means no generation.
+Choose **English** or **中文**. Enter `pump vibration` in English or `泵为什么会振动` in Chinese and select **Search / 搜索**. Each language searches its own synthetic documents. The result includes a synthetic pump paragraph and its filename. Try `compressor` for the no-evidence branch. Retrieval uses English word overlap or simple Chinese two-character overlap; unrelated shared words can produce imperfect matches and synonyms are not understood. No source found means no generation. Optional LangGraph shows validation, retrieval and routing steps; its candidates remain unreviewed. The MCP panel separately looks up fictional work orders using a local stdio process; it is not connected to the graph or a real system.
 
 Run tests without third-party dependencies:
 
 ```bash
-python3 -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 ```
 
 ### Optional remote generation
@@ -84,22 +89,22 @@ Run `python3 evaluation/run.py` for a versioned, offline bilingual retrieval bas
 
 ## Guide for AI contributors
 
-Read `AGENTS.md` and this README first; inspect existing work and Git status before edits. Entry points: `app.py` (UI), `qa.py` (keyword retrieval), `embeddings.py` (optional local semantic retrieval), `llm.py` (optional remote call), `data/` (synthetic examples), `tests/` (offline tests). Preserve local-first behavior, source visibility and the human decision boundary. Do not claim target components exist. Run the tests, update diagrams when behavior changes, and describe limitations and verification honestly. See `docs/` for the business, architecture and roadmap notes.
+Read `AGENTS.md` and this README first; inspect existing work and Git status before edits. Entry points: `app.py` (UI), `qa.py` (keyword retrieval), `embeddings.py` (optional local semantic retrieval), `workflow_graph.py` (optional graph), `mock_mcp/` (fictional MCP tool), `llm.py` (optional remote call), `data/` (synthetic examples), `tests/` (offline tests). Preserve local-first behavior, source visibility and the human decision boundary. Do not claim target components exist. Run the tests, update diagrams when behavior changes, and describe limitations and verification honestly. See `docs/` for the business, architecture and roadmap notes.
 
 ## 中文说明 / Chinese guide
 
 本地优先的设备维修资料问答原型：选择中文后输入问题，系统检索中文模拟资料，显示原文和文件名。资料为虚构示例，回答必须由合格人员核对，不能作为维修指令。默认不调用网络模型；仅在明确授权费用、设置密钥并勾选后才会发送问题和检索内容。中文使用简单双字匹配，并非语义检索；中文和英文分别检索对应语言的资料，不自动翻译。
 
-当前业务范围是异常描述 → 检索资料 → 展示证据 → 人工审核；工单系统和维修决策尚未接入。当前技术是 Streamlit + 本地文本 + 关键词检索 + 可选本地向量检索 + 可选远程模型；LangGraph、MCP 和引用自动校验尚未实现。向量模式会返回最相近段落，即使资料没有答案。
+当前业务范围是异常描述 → 检索资料 → 展示证据 → 人工审核；工单系统和维修决策尚未接入。当前技术是 Streamlit + 本地文本 + 关键词检索 + 可选本地向量检索 + 可选 LangGraph 流程 + 独立的模拟 MCP 工单查询 + 可选远程模型；LangGraph 和 MCP 尚未相互连接，引用自动校验尚未实现。向量模式会返回最相近段落，即使资料没有答案。
 
 ## Next learning milestones / 后续学习里程碑
 
 1. **Embeddings / 语义向量检索**：已实现本地可选检索，并在同一模拟题集比较；模型安装和结果见 `EMBEDDINGS.md`。
-2. **LangGraph / 工作流编排**：在有实际多步骤需求时，设计检索、证据判断和人工审核的清晰流程；明确未实现部分。
-3. **MCP / 工具连接**：先构建只读、模拟数据的工具服务并限制权限；真实工单系统接入需另行批准。
+2. **LangGraph / 工作流编排**：已实现输入检查、检索和有无候选证据的分支，供学习流程状态；候选结果仍需人工审核。
+3. **MCP / 工具连接**：已实现本地只读模拟工单工具及独立界面查询；尚未连接工作流或真实工单系统。
 
-进展和验证记录见 `PROGRESS.md`。以上是计划，不代表功能已实现。
+进展和验证记录见 `PROGRESS.md`。后续需评估证据充分性及流程和工具的集成。
 
 ## Learning cases / 学习案例
 
-See `learning-cases/README.md` for bilingual, reproducible examples comparing retrieval methods and explaining why a relevant passage is not necessarily an answer. See `docs/langgraph-mcp-design.md` for the proposed workflow and read-only mock tool.
+See `learning-cases/README.md` for bilingual, reproducible examples comparing retrieval methods and explaining why a relevant passage is not necessarily an answer. See `docs/langgraph-mcp-design.md` for implemented and proposed workflow and mock-tool boundaries.

@@ -8,6 +8,8 @@ These cases explain concepts using reproducible observations from the project's 
 | --- | --- | --- |
 | [01 — Wording and meaning / 用词与语义](01-wording-and-meaning.md) | Keyword and embedding comparison / 关键词与向量检索对比 | `en-05`, `zh-05` |
 | [02 — Relevant equipment, missing answer / 有设备信息，但没有答案](02-evidence-and-no-answer.md) | Retrieval is not answerability / 检索结果不等于答案 | `en-08`, `zh-08` |
+| [03 — LangGraph workflow / 工作流](03-langgraph-workflow.md) | Direct Python vs. graph branching / 普通流程与图分支 | `pump vibration`, `compressor` |
+| [04 — MCP mock tool / MCP 模拟工具](04-mcp-mock-tool.md) | Protocol and tool discovery / 协议与工具发现 | `P-101`, `P-999` |
 
 Reproduce the keyword baseline from the project root with `python3 -B evaluation/run.py`. For individual questions, use the language selector in the app or run:
 

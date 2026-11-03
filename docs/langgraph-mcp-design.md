@@ -1,6 +1,6 @@
 # LangGraph + MCP: proposed learning design / 学习设计草案
 
-**Status: design only, not implemented.** This note proposes a small next-stage experiment; the README's architecture is the canonical record of current functionality. There is no LangGraph workflow, MCP server/client, work-order integration, or automated human approval in the current app. The existing synthetic examples are not maintenance advice. / **状态：仅为设计，尚未实现。** 现有程序没有 LangGraph、MCP、工单连接或系统内人工审批。
+**Status: initial LangGraph workflow and independent mock MCP lookup implemented.** The README architecture describes what is delivered. The graph and mock MCP lookup are not yet connected to each other; no real work-order integration or in-app human approval exists. The synthetic examples are not maintenance advice. / **状态：初步 LangGraph 流程及独立 MCP 模拟查询已实现，二者尚未互联；没有真实工单接入或系统内审批。**
 
 ## Why two technologies? / 两种技术各解决什么？
 
@@ -8,7 +8,7 @@
 - **MCP** defines a standard way for a host/client to discover and call a server's tools. A mock tool can expose synthetic work orders without embedding its storage logic in the workflow. MCP is an interface, not proof of safety or authorization. / MCP 提供工具连接接口，本身不等于权限控制。
 - They are independent: a simple workflow can call a local function with no MCP, and a client can call an MCP tool without LangGraph. Compare those simpler versions first to understand the benefit and overhead.
 
-## Proposed learning workflow / 拟议流程
+## Learning workflow / 学习流程
 
 The first version should be deterministic and work without an LLM, key or network. It returns evidence for human review, never a repair decision.
 
@@ -28,7 +28,7 @@ flowchart TD
 
 **Illustrative shared state**: question, language, retrieval mode, candidate passages with source and passage identifiers, tool status/errors, and `review_status` (`not_reviewed` until a person acts). Nodes: validate input → retrieve → route on empty result → prepare evidence display. Human review can initially happen outside the graph; do not describe a text label as an actual interrupt or approval. If pausing and resuming is later necessary, design an explicit `interrupt` flow with a checkpointer and session identifier, and test resume and rejection. LangGraph's [interrupt documentation](https://docs.langchain.com/oss/python/langgraph/interrupts) explains the persistence requirement.
 
-## Proposed MCP mock / 拟议 MCP 模拟服务
+## MCP mock / MCP 模拟服务
 
 Use only local, hand-authored fictional records clearly marked **synthetic**. Example tool contract (illustrative, subject to SDK compatibility):
 

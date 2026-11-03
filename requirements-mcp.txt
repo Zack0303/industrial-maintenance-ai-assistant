@@ -1,0 +1,2 @@
+# Optional: official MCP Python SDK; requires Python >=3.10.
+mcp==1.30.0
