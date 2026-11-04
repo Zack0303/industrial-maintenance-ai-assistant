@@ -74,6 +74,13 @@ def main():
         except Exception as exc:
             print('ERROR: installed embedding comparison failed: {}: {}'.format(type(exc).__name__, exc), flush=True)
             ok = False
+    from evaluation.challenge import load_cases
+    from evaluation.guard_challenge import evaluate_hints, summarize
+    challenge = load_cases(ROOT / 'evaluation/challenge_cases.json', ROOT / 'data')
+    print('\nChallenge hint measurement (descriptive only):', flush=True)
+    for line in summarize(evaluate_hints(challenge, ROOT / 'data', retrieve)):
+        if line.startswith(('en unsupported=', 'en answerable=', 'zh unsupported=', 'zh answerable=')):
+            print('  keyword ' + line, flush=True)
     verdict = 'FAILED' if not ok else ('passed with skipped tests (partial coverage)' if result.skipped else 'passed')
     print('\nVerification {}. No paid API or remote model was called.'.format(verdict), flush=True)
     return 0 if ok else 1

@@ -17,6 +17,13 @@ Run `.venv-full/bin/python -B -m unittest discover -s tests -p 'test_evidence*.p
 
 ## Explicit equipment ID mismatch / 明确设备编号不一致
 
-When the question contains an explicit ID in the form `P-101` and a retrieved document mentions any ID not in the question, the app warns and pauses optional remote generation, while retaining documents and MCP results. This includes mixed sets with a matching and a conflicting candidate. Comparison is case-insensitive and checks only explicit IDs in the **question and retrieved document text**; it does not use the separate MCP equipment input or look inside MCP records. IDs missing from the question or documents, alternative spellings and equipment mentioned without this exact format are not resolved. Matching IDs do not establish relevance, completeness, truth or safety, and conflicting IDs may occur in a legitimate comparison. All evidence remains unverified.
+When the question contains an explicit ID in the form `P-101` and a retrieved document mentions any ID not in the question, the app warns and pauses optional remote generation, while retaining documents and MCP results. This includes mixed sets with a matching and a conflicting candidate. Comparison is case-insensitive and checks only explicit IDs in the **question and retrieved document text**; an additional graph guard compares the question against the explicit MCP equipment input before any tool call; it does not independently inspect returned MCP records. IDs missing from the question or documents, alternative spellings and equipment mentioned without this exact format are not resolved. Matching IDs do not establish relevance, completeness, truth or safety, and conflicting IDs may occur in a legitimate comparison. All evidence remains unverified.
 
-当问题有 `P-101` 格式的明确编号，而检索到的文档提及问题中没有的其他编号时，应用提示并暂停可选远程摘要，同时保留原文和模拟工单；即使同时有匹配与不匹配的候选文档也会提示。该检查不区分大小写，只比较**问题和检索到的文档文本**里的明确编号，不检查 MCP 输入框或工单；缺少编号、不同编号格式或没有这个格式的设备名称都不能识别。编号匹配并不证明资料相关、完整、正确或安全；比较设备的问题也可能触发提醒。所有资料仍未验证。
+当问题有 `P-101` 格式的明确编号，而检索到的文档提及问题中没有的其他编号时，应用提示并暂停可选远程摘要，同时保留原文和模拟工单；即使同时有匹配与不匹配的候选文档也会提示。该检查不区分大小写，只比较**问题和检索到的文档文本**里的明确编号，图流程另在调用工具前检查 MCP 输入框，但不会独立检查返回的工单；缺少编号、不同编号格式或没有这个格式的设备名称都不能识别。编号匹配并不证明资料相关、完整、正确或安全；比较设备的问题也可能触发提醒。所有资料仍未验证。
+
+
+## Workflow equipment selection / 工作流设备选择
+
+The MCP equipment field starts blank. An empty field blocks the mock lookup and optional remote summary, while preserving retrieved documents. If the question explicitly names a supported-format identifier and it conflicts with the entered ID, the graph itself blocks the mock lookup; the UI warns and pauses optional remote generation. This is a narrow, case-insensitive string comparison, not entity resolution or proof of matching equipment. Question wording without a supported explicit identifier and unexpected or misleading tool records still need human review.
+
+MCP 设备输入框默认为空。未输入编号时，不调用模拟工具，也暂停可选远程摘要，但保留文档。若问题有支持格式的明确设备编号且与输入编号冲突，图流程会阻止模拟查询；界面提示并暂停远程摘要。这只是有限的字符串比较，不是设备实体识别，也不能证明设备匹配。没有标准编号的问题和工具返回异常或误导记录仍须人工审核。

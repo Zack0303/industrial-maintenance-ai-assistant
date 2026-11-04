@@ -4,6 +4,7 @@ import asyncio
 from typing import Callable, List, TypedDict
 
 from qa import Passage, retrieve
+from evidence_check import EQUIPMENT_ID
 
 
 class WorkflowUnavailable(RuntimeError):
@@ -63,8 +64,17 @@ def run_direct(question, language, data_root, retriever: Callable = retrieve):
 
 def _lookup_work_orders(state, lookup_fn):
     # Separate document and tool status: an unavailable tool is not an empty lookup.
+    equipment = state['equipment_id'].strip().upper()
+    requested = {value.upper() for value in EQUIPMENT_ID.findall(state['question'])}
+    # Never silently guess an ID or combine explicitly different equipment.
+    if not equipment:
+        return {'work_order_status': 'equipment_required', 'work_orders': [],
+                'steps': state['steps'] + ['mcp_work_orders']}
+    if EQUIPMENT_ID.fullmatch(equipment) and requested and requested != {equipment}:
+        return {'work_order_status': 'equipment_mismatch', 'work_orders': [],
+                'steps': state['steps'] + ['mcp_work_orders']}
     try:
-        response = asyncio.run(lookup_fn(state['equipment_id']))
+        response = asyncio.run(lookup_fn(equipment))
         result = response['result']
         if result['status'] == 'invalid_input':
             status, records = 'invalid_input', []

@@ -59,3 +59,30 @@ class GraphMCPTests(unittest.TestCase):
         result = run_graph('pump vibration', 'en', DATA, lookup_fn=failing)
         self.assertNotIn('work_order_status', result)
         self.assertNotIn('mcp_work_orders', result['steps'])
+
+    def test_conflicting_equipment_never_calls_tool_and_keeps_documents(self):
+        called = []
+        async def lookup_spy(equipment):
+            called.append(equipment)
+            raise AssertionError('lookup should be blocked')
+        result = run_graph('M-202 motor temperature', 'en', DATA,
+                           equipment_id='P-101', lookup_fn=lookup_spy)
+        self.assertEqual(result['work_order_status'], 'equipment_mismatch')
+        self.assertEqual(result['work_orders'], [])
+        self.assertEqual(result['passages'][0].source, 'motor.txt')
+        self.assertEqual(called, [])
+
+    def test_blank_equipment_never_calls_tool(self):
+        called = []
+        async def lookup_spy(equipment):
+            called.append(equipment)
+            raise AssertionError('lookup should be blocked')
+        result = run_graph('pump vibration', 'en', DATA, equipment_id=' ', lookup_fn=lookup_spy)
+        self.assertEqual(result['work_order_status'], 'equipment_required')
+        self.assertTrue(result['passages'])
+        self.assertEqual(called, [])
+
+    def test_consistent_question_and_equipment_lookup_succeeds(self):
+        result = run_graph('M-202 motor temperature', 'en', DATA, equipment_id='m-202')
+        self.assertEqual(result['work_order_status'], 'ok')
+        self.assertEqual(result['work_orders'][0]['equipment_id'], 'M-202')
