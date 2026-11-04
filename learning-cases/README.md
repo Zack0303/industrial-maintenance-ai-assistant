@@ -15,6 +15,7 @@ These cases explain concepts using reproducible observations from the project's 
 | [07 — Citations and grounding / 引用与依据](07-citations-and-grounding.md) | Known filename is not evidence / 文件名正确不等于证据充分 | offline fake response |
 | [08 — Guard evaluation / 提示规则评估](08-guard-evaluation.md) | Missed cases and limits / 漏检与局限 | `ch-zh-08` |
 | [09 — MCP trust boundary / MCP 信任边界](09-mcp-trust-boundary.md) | Protocol versus trusted data / 协议与可信数据 | fake stdio server |
+| [10 — Technical map / 技术地图](10-technical-map.md) | One scenario, multiple technologies / 一个场景，多种技术 | bilingual demo |
 
 Reproduce the keyword baseline from the project root with `python3 -B evaluation/run.py`. For individual questions, use the language selector in the app or run:
 

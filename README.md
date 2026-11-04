@@ -86,6 +86,7 @@ Default operation requires no key and makes no model API call. Only after you ex
 | Sprint 4 | Warn on some explicit equipment-ID conflicts; check generated filename references mechanically using offline fake-response tests. |
 | Sprint 5 | Measure limited hints on the 24-case challenge and block mock lookups when explicit question and equipment IDs conflict. |
 | Sprint 6 | Validate synthetic MCP responses against bounded fixtures, with real stdio and simulated untrusted-server tests. |
+| Sprint 7 | Add a bilingual guided demo and technical learning map, checked against the actual UI. |
 | Next | Improve independently authored evaluation, answerability, and source checking; seek expert review. |
 | Later | Improve chunking and embeddings against the baseline; add citation validation only if evaluation shows value. Extend LangGraph and MCP only for justified workflows and controlled, read-only integrations. Add access controls, audit and data governance before real data. |
 
@@ -112,6 +113,10 @@ Read `AGENTS.md` and this README first; inspect existing work and Git status bef
 3. **MCP / 工具连接**：已实现本地只读模拟工单工具，支持独立查询及在 LangGraph 中调用；尚未连接真实工单系统。
 
 进展和验证记录见 `PROGRESS.md`。后续需评估证据充分性、来源一致性及更复杂的错误场景。
+
+## Demo / 演示
+
+See [the bilingual guided demo](docs/DEMO.md) for three hands-on scenarios. / 三个中英文操作场景见[演示指南](docs/DEMO.md)。
 
 ## Learning cases / 学习案例
 
