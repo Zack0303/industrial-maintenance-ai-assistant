@@ -2,6 +2,24 @@
 
 A local-first learning prototype that helps a maintenance engineer find relevant document passages. Sprint 0 + 1 delivers a small vertical slice: synthetic text → keyword or optional local embedding retrieval → source-labelled evidence, with optional LangGraph workflow and remote LLM summarization. An optional LangGraph node calls a local MCP mock for fictional work-order observations. **This is not a diagnostic or repair authority.** A qualified person must verify evidence and follow site procedures and manufacturer documentation.
 
+
+## Project status at a glance / 项目现状
+
+**Goal / 目标：** Build a small end-to-end learning MVP that helps a maintenance professional find and review evidence. 以小规模模拟数据贯通维修资料查询、工单查询、证据展示和人工审核。
+
+| Capability / 能力 | Status / 状态 |
+|---|---|
+| Bilingual UI, keyword and local embeddings / 双语界面、关键词和本地向量检索 | Implemented and tested / 已实现并测试 |
+| LangGraph + read-only synthetic MCP work orders / 工作流与模拟工单 | Implemented and tested locally / 本地已实现并测试 |
+| Document and equipment warnings / 文档与设备提示 | Narrow rules only; misses remain / 有限规则，仍有漏判 |
+| LLM summary and citations / 模型摘要与引用 | API interface and mock tests only; no real model call or grounding validation / 仅实现接口与模拟测试，尚未验证真实模型回答 |
+| Human decision / 人工决策 | Human reviews outside the app; no in-app approval workflow / 系统外人工审核，未实现系统内审批 |
+| Real maintenance use / 真实维修使用 | Not validated; fictional data only / 尚未验证，仅使用虚构资料 |
+
+**Next / 下一步：** complete the evidence → generated summary → citations → human-review learning slice using an explicitly authorized model or a suitable local model; evaluate unsupported answers before considering real data. 补齐并评估摘要与来源链路，之后再考虑真实数据。
+
+**Explore / 开始：** [Bilingual demo / 双语演示](docs/DEMO.md) · [Learning cases / 学习案例](learning-cases/README.md) · [Evaluation / 评估结果](evaluation/README.md) · [Progress / 项目进度](PROGRESS.md)
+
 ## Business process
 
 ```mermaid
@@ -24,7 +42,7 @@ This prototype searches synthetic documents and, optionally, fictional mock work
 
 ```mermaid
 flowchart LR
-    subgraph Current[Current: Sprint 0 + 1]
+    subgraph Current[Current local prototype]
       U[User / Streamlit] --> G[Optional LangGraph workflow]
       G --> K[Keyword or optional local embeddings]
       U --> K
