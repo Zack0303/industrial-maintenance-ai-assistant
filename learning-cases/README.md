@@ -12,6 +12,7 @@ These cases explain concepts using reproducible observations from the project's 
 | [04 — MCP mock tool / MCP 模拟工具](04-mcp-mock-tool.md) | Protocol and tool discovery / 协议与工具发现 | `P-101`, `P-999` |
 | [05 — LangGraph + MCP](05-langgraph-mcp.md) | Combined workflow and source failures / 联合流程与来源故障 | `P-101`, `P-999` |
 | [06 — Retrieval challenge / 检索挑战](06-challenge-set.md) | Unsupported questions and device IDs / 无答案问题与设备编号 | `ch-en-10`, `ch-zh-10` |
+| [07 — Citations and grounding / 引用与依据](07-citations-and-grounding.md) | Known filename is not evidence / 文件名正确不等于证据充分 | offline fake response |
 
 Reproduce the keyword baseline from the project root with `python3 -B evaluation/run.py`. For individual questions, use the language selector in the app or run:
 

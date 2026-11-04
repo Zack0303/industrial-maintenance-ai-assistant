@@ -4,6 +4,23 @@ from qa import Passage
 
 
 class EvidenceHintsTests(unittest.TestCase):
+    def test_conflicting_explicit_equipment_ids_block_summary(self):
+        p = Passage('pump.txt', 'Synthetic P-101 pump vibration.', 1)
+        for question in ('What caused p-999 pump vibration?', 'P-999的泵为什么振动？'):
+            with self.subTest(question=question):
+                hint = assess_documents(question, [p])
+                self.assertEqual(hint.code, 'equipment_mismatch')
+                self.assertTrue(hint.block_generation)
+
+    def test_mixed_sources_are_flagged_even_when_one_matches(self):
+        candidates = [Passage('pump.txt', 'P-101 pump.', 1), Passage('motor.txt', 'M-202 motor.', 1)]
+        self.assertEqual(assess_documents('P-101 vibration?', candidates).code, 'equipment_mismatch')
+
+    def test_matching_or_missing_id_is_not_proof(self):
+        self.assertEqual(assess_documents('P-101 vibration?', [Passage('p.txt', 'P-101 vibration.', 1)]).code, 'unverified')
+        self.assertEqual(assess_documents('P-101 vibration?', [Passage('p.txt', 'Pump vibration.', 1)]).code, 'unverified')
+        self.assertEqual(assess_documents('pump vibration?', [Passage('p.txt', 'P-999 pump.', 1)]).code, 'unverified')
+
     def test_no_documents_cannot_generate(self):
         self.assertEqual(assess_documents('pump vibration', []).code, 'no_documents')
         self.assertTrue(assess_documents('pump vibration', []).block_generation)

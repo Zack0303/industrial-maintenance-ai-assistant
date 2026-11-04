@@ -14,3 +14,9 @@ The app displays retrieved documents as candidates requiring qualified review. A
 这是一个可检查的小规则，**不是判断证据充分、真实性、置信度、批准或安全性的分类器**。有线索也只标为未验证；线索可能是否定句、与设备无关或是错误信息，其他表达也可能被漏掉。它不检查润滑油容量等其他事实，可能误报或漏报。允许生成的模型摘要仍未经过验证，必须人工核对。它只检查检索到的文档，不检查完整资料库或 MCP 工单，因此不能说明其他来源中是否存在答案。
 
 Run `.venv-full/bin/python -B -m unittest discover -s tests -p 'test_evidence*.py' -v` to exercise the bilingual rule, a known blind spot and the UI's no-network blocking behavior. These tests are functional checks, not an industrial validation or a measurement of general answerability.
+
+## Explicit equipment ID mismatch / 明确设备编号不一致
+
+When the question contains an explicit ID in the form `P-101` and a retrieved document mentions any ID not in the question, the app warns and pauses optional remote generation, while retaining documents and MCP results. This includes mixed sets with a matching and a conflicting candidate. Comparison is case-insensitive and checks only explicit IDs in the **question and retrieved document text**; it does not use the separate MCP equipment input or look inside MCP records. IDs missing from the question or documents, alternative spellings and equipment mentioned without this exact format are not resolved. Matching IDs do not establish relevance, completeness, truth or safety, and conflicting IDs may occur in a legitimate comparison. All evidence remains unverified.
+
+当问题有 `P-101` 格式的明确编号，而检索到的文档提及问题中没有的其他编号时，应用提示并暂停可选远程摘要，同时保留原文和模拟工单；即使同时有匹配与不匹配的候选文档也会提示。该检查不区分大小写，只比较**问题和检索到的文档文本**里的明确编号，不检查 MCP 输入框或工单；缺少编号、不同编号格式或没有这个格式的设备名称都不能识别。编号匹配并不证明资料相关、完整、正确或安全；比较设备的问题也可能触发提醒。所有资料仍未验证。

@@ -32,7 +32,7 @@ flowchart LR
       U -. separate lookup .-> MC
       MC --> MS[Read-only fictional work-order tool]
       T[Local synthetic text] --> K
-      K --> H[Limited interval clue warning]
+      K --> H[Limited interval / device-ID warnings]
       H --> E[Candidate evidence and filenames]
       E --> U
       E -. explicit opt-in .-> L[Remote LLM API]
@@ -61,7 +61,7 @@ python scripts/download_embedding_model.py  # skip if the local model is already
 streamlit run app.py
 ```
 
-Choose **English** or **中文**. Enter `pump vibration` in English or `泵为什么会振动` in Chinese and select **Search / 搜索**. Each language searches its own synthetic documents. The result includes a synthetic pump paragraph and its filename. Try `compressor` for the no-evidence branch. Retrieval uses English word overlap or simple Chinese two-character overlap; unrelated shared words can produce imperfect matches and synonyms are not understood. No source found means no generation. A narrow maintenance-interval clue check can warn and pause remote generation; it is not a general answerability or safety check (see `docs/evidence-hints.md`). Optional LangGraph shows validation, retrieval and routing steps; its candidates remain unreviewed. In graph mode, optionally check the MCP work-order box and enter an equipment ID such as `P-101` to display fictional work orders alongside document evidence. The independent MCP panel remains available. There is no real work-order system.
+Choose **English** or **中文**. Enter `pump vibration` in English or `泵为什么会振动` in Chinese and select **Search / 搜索**. Each language searches its own synthetic documents. The result includes a synthetic pump paragraph and its filename. Try `compressor` for the no-evidence branch. Retrieval uses English word overlap or simple Chinese two-character overlap; unrelated shared words can produce imperfect matches and synonyms are not understood. No source found means no generation. Narrow maintenance-interval and explicit equipment-ID checks can warn and pause remote generation; they are not general answerability or safety checks (see `docs/evidence-hints.md`). Optional LangGraph shows validation, retrieval and routing steps; its candidates remain unreviewed. In graph mode, optionally check the MCP work-order box and enter an equipment ID such as `P-101` to display fictional work orders alongside document evidence. The independent MCP panel remains available. There is no real work-order system.
 
 Run the offline verification in the full environment (optional integrations are reported if skipped; known retrieval misses are reported):
 
@@ -71,7 +71,7 @@ python -B scripts/verify.py
 
 ### Optional remote generation
 
-Default operation requires no key and makes no model API call. Only after you explicitly authorize paid API use, set `OPENAI_API_KEY` in your shell and optionally `OPENAI_MODEL`, start the app, and check the remote LLM box before searching. The default model identifier is `gpt-4o-mini`; availability and cost depend on your account. A request sends the question and retrieved passages to OpenAI and may incur charges. Never use confidential or real operational data without proper authorization and a suitable data agreement. The app does not automatically load `.env`. Missing keys and request failures fall back to local evidence. Generated citations and claims are not automatically validated; review them against the displayed passages. No remote request was made during this sprint.
+Default operation requires no key and makes no model API call. Only after you explicitly authorize paid API use, set `OPENAI_API_KEY` in your shell and optionally `OPENAI_MODEL`, start the app, and check the remote LLM box before searching. The default model identifier is `gpt-4o-mini`; availability and cost depend on your account. A request sends the question and retrieved passages to OpenAI and may incur charges. Never use confidential or real operational data without proper authorization and a suitable data agreement. The app does not automatically load `.env`. Missing keys and request failures fall back to local evidence. A filename-only checker flags missing or unknown `.txt` citations; it does not verify that claims are supported. Review all claims against the displayed passages. No remote request was made during this sprint.
 
 ## Data provenance and boundaries
 
@@ -83,7 +83,8 @@ Default operation requires no key and makes no model API call. Only after you ex
 |---|---|
 | Sprint 0 + 1, current | Initialize repository, document business and architecture, search synthetic passages, show sources, no-match and missing-key handling, tests. |
 | Sprint 3 | Add a 24-case synthetic challenge set, narrow interval-clue warning and repeatable offline verification; all candidate evidence remains unverified. |
-| Next | Improve equipment/source consistency and evaluate answerability and citation handling; seek independent expert review. |
+| Sprint 4 | Warn on some explicit equipment-ID conflicts; check generated filename references mechanically using offline fake-response tests. |
+| Next | Evaluate these limited hints on challenge cases and seek independent expert review. |
 | Later | Improve chunking and embeddings against the baseline; add citation validation only if evaluation shows value. Extend LangGraph and MCP only for justified workflows and controlled, read-only integrations. Add access controls, audit and data governance before real data. |
 
 Definition of done for each sprint: a demonstrated user outcome, passing appropriate tests, reviewed data provenance and security boundaries, updated backlog, and both diagrams checked against actual behavior. Target components must stay visibly distinct from delivered functionality.
@@ -100,7 +101,7 @@ Read `AGENTS.md` and this README first; inspect existing work and Git status bef
 
 本地优先的设备维修资料问答原型：选择中文后输入问题，系统检索中文模拟资料，显示原文和文件名。资料为虚构示例，回答必须由合格人员核对，不能作为维修指令。默认不调用网络模型；仅在明确授权费用、设置密钥并勾选后才会发送问题和检索内容。中文使用简单双字匹配，并非语义检索；中文和英文分别检索对应语言的资料，不自动翻译。
 
-当前业务范围是异常描述 → 检索模拟文档及可选模拟工单 → 分别展示候选证据 → 人工审核；真实工单系统和维修决策尚未接入。当前技术包括 Streamlit、本地关键词与向量检索、LangGraph 流程、模拟 MCP 工单查询及可选远程模型。LangGraph 可选择调用 MCP；引用自动校验尚未实现。向量模式会返回最相近段落，即使资料没有答案。系统对部分维修周期问题提供简单缺失线索提示，但不判断证据是否充分。
+当前业务范围是异常描述 → 检索模拟文档及可选模拟工单 → 分别展示候选证据 → 人工审核；真实工单系统和维修决策尚未接入。当前技术包括 Streamlit、本地关键词与向量检索、LangGraph 流程、模拟 MCP 工单查询及可选远程模型。LangGraph 可选择调用 MCP；引用自动校验尚未实现。向量模式会返回最相近段落，即使资料没有答案。系统对部分维修周期问题和明确设备编号冲突提供提示；引用检查只能核对文件名，均不能判断证据是否充分。
 
 ## Next learning milestones / 后续学习里程碑
 
