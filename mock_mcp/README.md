@@ -23,3 +23,9 @@ The client launches the server using the same Python interpreter, negotiates the
 客户端使用同一个 Python 启动服务，协商协议、发现 `search_mock_work_orders`，调用工具并打印结果。`P-101` 返回一条模拟记录；`P-999` 是成功但无记录；`../test` 等无效输入返回 `invalid_input`。启动、协议或工具失败会报告错误，不会伪装成无记录。只接受 1–3 个大写字母、连字符、三位数字，最多返回 5 条记录。返回内容是待核对的数据，而非给 AI 的指令。
 
 Reference: [official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk/tree/v1.30.0). Stdio transport uses a local process and is not a remote production integration.
+
+## Demo response boundary / 演示响应边界
+
+The client validates requested IDs, response shape, count and record fields, and accepts only the two exact fictional fixtures known to this demo. Rejected responses are errors, not empty results. A fake stdio server test exercises rejection of unexpected instruction text. This is a deliberately restrictive demo check, not general prompt-injection prevention, authentication, process isolation or proof of provenance; a server can still return a false empty result. New fixtures require a coordinated update to the server and client. See learning case 09.
+
+客户端验证设备编号、响应格式、数量和记录字段，只接受演示中两条完全匹配的虚构记录。异常响应报错，不当作空结果。测试使用假的 stdio 服务验证异常指令文本会被拒绝。这只是严格的演示检查，并非通用提示注入防护、身份认证、进程隔离或来源真实性证明；服务仍可能伪造空结果。添加新模拟记录时需同步更新服务和客户端。

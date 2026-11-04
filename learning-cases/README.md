@@ -14,6 +14,7 @@ These cases explain concepts using reproducible observations from the project's 
 | [06 — Retrieval challenge / 检索挑战](06-challenge-set.md) | Unsupported questions and device IDs / 无答案问题与设备编号 | `ch-en-10`, `ch-zh-10` |
 | [07 — Citations and grounding / 引用与依据](07-citations-and-grounding.md) | Known filename is not evidence / 文件名正确不等于证据充分 | offline fake response |
 | [08 — Guard evaluation / 提示规则评估](08-guard-evaluation.md) | Missed cases and limits / 漏检与局限 | `ch-zh-08` |
+| [09 — MCP trust boundary / MCP 信任边界](09-mcp-trust-boundary.md) | Protocol versus trusted data / 协议与可信数据 | fake stdio server |
 
 Reproduce the keyword baseline from the project root with `python3 -B evaluation/run.py`. For individual questions, use the language selector in the app or run:
 
