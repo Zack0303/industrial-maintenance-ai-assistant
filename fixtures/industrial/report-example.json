@@ -1,0 +1,9 @@
+{
+ "synthetic":true,"investigation_id":"INV-sustained-001","scenario_id":"sustained","equipment_id":"P-101",
+ "window_start":"2026-01-01T00:00:00Z","window_end_exclusive":"2026-01-01T00:00:12Z",
+ "observations":[{"text":"后六秒轴承温度为 85 degC，超过示例阈值 80 degC。","evidence_ids":["sustained:P-101:bearing_temp:06","sustained:P-101:bearing_temp:07","sustained:P-101:bearing_temp:08","sustained:P-101:bearing_temp:09","sustained:P-101:bearing_temp:10","sustained:P-101:bearing_temp:11"],"rule_version":"example-1.0"}],
+ "hypotheses":[{"text":"轴承或测量链存在问题；仅为假设。","supporting_evidence_ids":["sustained:P-101:bearing_temp:06"],"contradicting_evidence_ids":[],"status":"unverified"}],
+ "document_evidence":[{"document_id":"MAN-SYN-P100-1.0","section_id":"S1","model":"SYN-P100","version":"1.0"}],
+ "gaps":["无独立温度校验、现场检查和真实维修记录。"],"recommendations":["由合格工程师先核对测点和趋势，再依据实际适用的现场程序判断是否检查。"],
+ "generation_method":"hand-authored synthetic example","review":{"status":"pending","reviewer":null,"reviewed_at":null}
+}

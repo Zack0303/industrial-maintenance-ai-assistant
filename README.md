@@ -3,6 +3,10 @@
 A local-first learning prototype that helps a maintenance engineer find relevant document passages. Sprint 0 + 1 delivers a small vertical slice: synthetic text → keyword or optional local embedding retrieval → source-labelled evidence, with optional LangGraph workflow and remote LLM summarization. An optional LangGraph node calls a local MCP mock for fictional work-order observations. **This is not a diagnostic or repair authority.** A qualified person must verify evidence and follow site procedures and manufacturer documentation.
 
 
+**Current plan / Next steps:** [Project plan](docs/next-plan-zh.md) · [Synthetic ML anomaly experiment plan](docs/ml-anomaly-plan.md). The first isolated synthetic ML experiment was trained and evaluated; it failed to detect the six held-out events and is not integrated into the industrial report. An optional local model can select existing report observations without authoring new report text; four synthetic cases and one simulated-service UI run used an actual small local model. Selection can omit facts and remains unverified for real use; an earlier free-text experiment produced potentially misleading wording. See [experiment results](evaluation/ml/README.md).
+
+**Business and technical walkthrough / 业务与技术讲解：** [当前进度快照](docs/status-2026-11-21-zh.md) · [中文演示与面试讲解](docs/industrial-mvp-walkthrough-zh.md) · [MVP 产品需求说明](docs/industrial-mvp-prd-zh.md)。
+
 ## Project status at a glance / 项目现状
 
 **Goal / 目标：** Build a small end-to-end learning MVP that helps a maintenance professional find and review evidence. 以小规模模拟数据贯通维修资料查询、工单查询、证据展示和人工审核。
@@ -12,11 +16,21 @@ A local-first learning prototype that helps a maintenance engineer find relevant
 | Bilingual UI, keyword and local embeddings / 双语界面、关键词和本地向量检索 | Implemented and tested / 已实现并测试 |
 | LangGraph + read-only synthetic MCP work orders / 工作流与模拟工单 | Implemented and tested locally / 本地已实现并测试 |
 | Document and equipment warnings / 文档与设备提示 | Narrow rules only; misses remain / 有限规则，仍有漏判 |
-| LLM summary and citations / 模型摘要与引用 | API interface and mock tests only; no real model call or grounding validation / 仅实现接口与模拟测试，尚未验证真实模型回答 |
-| Human decision / 人工决策 | Human reviews outside the app; no in-app approval workflow / 系统外人工审核，未实现系统内审批 |
+| LLM summary and citations / 模型摘要与引用 | Remote summary interface not exercised; a local model selected existing facts in four synthetic cases, with no semantic grounding guarantee / 远程摘要未实际调用；本地模型已在四个合成案例选择既有事实，语义可靠性未保证 |
+| Human decision / Human review | Synthetic in-app review and local task implemented; simulated identity only. |
 | Real maintenance use / 真实维修使用 | Not validated; fictional data only / 尚未验证，仅使用虚构资料 |
 
-**Next / 下一步：** complete the evidence → generated summary → citations → human-review learning slice using an explicitly authorized model or a suitable local model; evaluate unsupported answers before considering real data. 补齐并评估摘要与来源链路，之后再考虑真实数据。
+**本机模拟告警闭环：** [MQTT、Docker 与告警演示](docs/mqtt-docker-alarm-zh.md)。后台进程运行时保存告警和恢复；网页可标记已查看并一键调查。后台进程停止或电脑休眠时不监测。
+
+**M2 synthetic slice / 合成接入：** [模拟 MQTT 与时序数据接入](docs/m2-data-pipeline.md) 已验证本机数据传输、去重、消费者断线排队与发布端无缓存数据缺失；覆盖的是受控模拟，并不保证生产断线不丢数。
+
+**M1 delivered:** [Synthetic scene and data contracts](docs/m1-scene-contract.md); fixtures can feed the industrial data pipeline. Remaining work is tracked in the [MVP plan](docs/industrial-diagnostics-mvp.md).
+
+**本地数据安全：** 启动脚本首次生成仅保存在本机、被 Git 忽略的模拟数据库密码；二进制实验模型和压缩轨迹不随仓库分发。旧版数据库卷不会删除，见 [演示说明](docs/quickstart-zh.md)。
+
+**分享版本验证：** [配置与完整合成集成检查](evaluation/industrial/results/2026-11-22-sharing-verification.md)；不包含机器学习二进制模型。
+
+**公开数据候选：** [泵与轴承数据来源（待评估）](docs/public-datasets-candidates-zh.md)，仅记录链接，尚未下载或接入。
 
 **Explore / 开始：** [Bilingual demo / 双语演示](docs/DEMO.md) · [Learning cases / 学习案例](learning-cases/README.md) · [Evaluation / 评估结果](evaluation/README.md) · [Progress / 项目进度](PROGRESS.md)
 
@@ -36,7 +50,22 @@ flowchart TD
     G --> H[Human decides next action under site procedures]
 ```
 
-This prototype searches synthetic documents and, optionally, fictional mock work orders; escalation and decisions remain human activities. No real work-order system is connected.
+The preceding process describes the original document assistant. The separate industrial demo currently follows the synthetic process below; no real equipment or work-order system is connected.
+
+```mermaid
+flowchart LR
+  A[Synthetic pump data] --> B[MQTT or OPC UA snapshot]
+  B --> C[Governed time-series records]
+  C --> AL[Background synthetic alarm]
+  AL --> AH[Persisted alarm history]
+  AH -->|Engineer opens| D[MCP and LangGraph investigation]
+  C --> D
+  D --> E[Evidence report and gaps]
+  E --> F[Simulated human review]
+  F -->|accept or modify| G[Local mock task]
+  F -->|return| H[No task]
+  G --> I[Simulated outcome]
+```
 
 ## Technical architecture: current and target
 
@@ -50,6 +79,28 @@ flowchart LR
       U -. separate lookup .-> MC
       MC --> MS[Read-only fictional work-order tool]
       T[Local synthetic text] --> K
+      MLX[Offline synthetic ML experiment and bounded preview - not integrated]
+      FIX[M1 offline synthetic fixtures and contract checks]
+      LIVE[Current-time synthetic publisher] --> M2[MQTT adapter and governance]
+      FIX --> M2
+      M2 --> TS
+      FIX --> M3[OPC UA synthetic snapshot and subscription]
+      M3 --> TS
+      AW[Local alarm worker] --> TS
+      AW --> AH[(Synthetic alarm history)]
+      M4[Industrial Streamlit] --> AH
+      AH -. engineer opens .-> MG
+      M4 --> MG
+      MG --> MT[Read-only MCP tools]
+      MT --> TS[(Synthetic time-series data)]
+      MT --> RS[Read-only synthetic rule analysis]
+      RS --> TS
+      MG -. compare result and evidence .-> RS
+      MT --> WH[Fictional work-order fixture and timestamp]
+      MG --> REP[Evidence report]
+      REP -. optional mock or local model, unverified .-> NARR[Separate explanation]
+      REP --> REVIEW[Simulated human review]
+      REVIEW --> TASK[Local mock task and outcome]
       K --> H[Limited interval / device-ID warnings]
       H --> E[Candidate evidence and filenames]
       E --> U
@@ -57,6 +108,7 @@ flowchart LR
       L -. generated summary .-> U
     end
     subgraph Target[Possible future: not implemented]
+      BG[Production monitoring and notification]
       D[Approved documents] --> I[Chunking and scalable search index]
       Q[User] --> R[Improved RAG and citation checking]
       I --> R
@@ -66,6 +118,12 @@ flowchart LR
       O --> V[Evidence evaluation and human review]
     end
 ```
+
+## Accepted expansion plan / 已接受的扩展计划
+
+See [Industrial Diagnostics MVP](docs/industrial-diagnostics-mvp.md) for the business problem, two target diagrams, current/target gap table, data and tool contracts, and the two-week acceptance checklist. The current architecture above remains the delivered baseline; the linked diagrams describe future work.
+
+M1 fixtures, an MQTT/TimescaleDB baseline, an OPC UA snapshot, an MCP/LangGraph investigation with a bounded fictional work-order lookup, and a simulated review/task loop are available locally. The investigation shows fixture provenance and a synthetic historical timestamp; history is not proof of a present cause. Continuous synthetic OPC UA subscription and reconnect have been tested; the latest synthetic regression and fresh-database demo are recorded in [acceptance evidence](evaluation/industrial/results/2026-11-21-final-acceptance.md). Business/user review and real-world validation remain pending.
 
 ## Run locally
 
@@ -139,3 +197,13 @@ See [the bilingual guided demo](docs/DEMO.md) for three hands-on scenarios. / �
 ## Learning cases / 学习案例
 
 See `learning-cases/README.md` for bilingual, reproducible examples comparing retrieval methods and explaining why a relevant passage is not necessarily an answer. See `docs/langgraph-mcp-design.md` for implemented and proposed workflow and mock-tool boundaries.
+
+M3 is in progress: local OPC UA snapshots and subscriptions feed the time-series database; reconnect and one cross-protocol scenario have been verified. See [M2 and M3 implementation notes](docs/m2-data-pipeline.md).
+
+The separate industrial_app.py UI invokes a LangGraph workflow through read-only MCP tools, displays the deterministic evidence report and records simulated human review and mock tasks. The industrial slice uses no LLM and is not a production system. See [investigation notes](docs/industrial-investigation.md).
+
+The industrial report now computes synthetic spike and frozen-reading candidates separately from device hypotheses. A six-scenario local data-flow regression and its limitations are recorded in [industrial evaluation](evaluation/industrial/README.md).
+
+## Simple local industrial demo
+
+Run `scripts/start_industrial_demo.sh` from the project directory after installing Docker Desktop and project dependencies. It starts local services, loads reproducible synthetic scenarios over MQTT and launches the separate industrial UI. See [Chinese quickstart](docs/quickstart-zh.md) for the demonstration, shutdown and limitations.

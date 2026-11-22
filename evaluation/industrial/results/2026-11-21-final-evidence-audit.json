@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "input_result": "evaluation/industrial/results/2026-11-21-final-scenarios.json",
+  "checks": [
+    {
+      "name": "normal",
+      "errors": []
+    },
+    {
+      "name": "sustained",
+      "errors": []
+    },
+    {
+      "name": "jump",
+      "errors": []
+    },
+    {
+      "name": "freeze",
+      "errors": []
+    },
+    {
+      "name": "offline",
+      "errors": []
+    },
+    {
+      "name": "insufficient",
+      "errors": []
+    }
+  ],
+  "scope": "input/report consistency and narrow six-sample support; no real-world diagnostic accuracy or DB delivery re-query"
+}

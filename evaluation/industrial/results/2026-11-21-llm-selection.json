@@ -1,0 +1,278 @@
+{
+  "synthetic": true,
+  "model": "qwen2.5:0.5b",
+  "runtime": "Ollama 0.34.0 (loopback)",
+  "cases": [
+    {
+      "case": "normal",
+      "status": "selected",
+      "seconds": 0.5,
+      "source_texts_preserved": true,
+      "all_gaps_preserved": true,
+      "all_quality_findings_preserved": true,
+      "all_unverified_hypotheses_preserved": true,
+      "result": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "mode": "report_fact_selection",
+        "verified_semantics": false,
+        "synthetic": true,
+        "equipment_id": "P-101",
+        "scenario_id": "eval-2fd55788dc96-normal",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "historical_notice": "仅适用于报告所选时间窗口，不代表设备当前状态。",
+        "selected_observations": [
+          {
+            "observation_id": "OBS-001",
+            "text": "12 bearing temperature samples; range 59.8 to 60.2 degC",
+            "evidence_ids": [
+              "normal:P-101:bearing_temp:00",
+              "normal:P-101:bearing_temp:01",
+              "normal:P-101:bearing_temp:02",
+              "normal:P-101:bearing_temp:03",
+              "normal:P-101:bearing_temp:04",
+              "normal:P-101:bearing_temp:05",
+              "normal:P-101:bearing_temp:06",
+              "normal:P-101:bearing_temp:07",
+              "normal:P-101:bearing_temp:08",
+              "normal:P-101:bearing_temp:09",
+              "normal:P-101:bearing_temp:10",
+              "normal:P-101:bearing_temp:11"
+            ]
+          }
+        ],
+        "unselected_observation_count": 0,
+        "all_unverified_hypotheses": [],
+        "all_data_quality_findings": [],
+        "all_evidence_gaps": [
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "limitations": [
+          "模型可能遗漏重要观察；完整报告仍需人工复核。",
+          "引用存在不证明原始报告结论或手册内容在语义上正确。"
+        ]
+      }
+    },
+    {
+      "case": "sustained",
+      "status": "selected",
+      "seconds": 0.56,
+      "source_texts_preserved": true,
+      "all_gaps_preserved": true,
+      "all_quality_findings_preserved": true,
+      "all_unverified_hypotheses_preserved": true,
+      "result": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "mode": "report_fact_selection",
+        "verified_semantics": false,
+        "synthetic": true,
+        "equipment_id": "P-101",
+        "scenario_id": "eval-2fd55788dc96-sustained",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "historical_notice": "仅适用于报告所选时间窗口，不代表设备当前状态。",
+        "selected_observations": [
+          {
+            "observation_id": "OBS-001",
+            "text": "12 bearing temperature samples; range 59.8 to 85.0 degC",
+            "evidence_ids": [
+              "sustained:P-101:bearing_temp:00",
+              "sustained:P-101:bearing_temp:01",
+              "sustained:P-101:bearing_temp:02",
+              "sustained:P-101:bearing_temp:03",
+              "sustained:P-101:bearing_temp:04",
+              "sustained:P-101:bearing_temp:05",
+              "sustained:P-101:bearing_temp:06",
+              "sustained:P-101:bearing_temp:07",
+              "sustained:P-101:bearing_temp:08",
+              "sustained:P-101:bearing_temp:09",
+              "sustained:P-101:bearing_temp:10",
+              "sustained:P-101:bearing_temp:11"
+            ]
+          },
+          {
+            "observation_id": "OBS-002",
+            "text": "Six consecutive running samples exceed fictional 80 degC threshold",
+            "evidence_ids": [
+              "sustained:P-101:bearing_temp:06",
+              "sustained:P-101:bearing_temp:07",
+              "sustained:P-101:bearing_temp:08",
+              "sustained:P-101:bearing_temp:09",
+              "sustained:P-101:bearing_temp:10",
+              "sustained:P-101:bearing_temp:11",
+              "sustained:P-101:run_state:06",
+              "sustained:P-101:run_state:07",
+              "sustained:P-101:run_state:08",
+              "sustained:P-101:run_state:09",
+              "sustained:P-101:run_state:10",
+              "sustained:P-101:run_state:11"
+            ]
+          }
+        ],
+        "unselected_observation_count": 0,
+        "all_unverified_hypotheses": [
+          {
+            "text": "Bearing or measurement chain may need inspection; cause unconfirmed",
+            "supporting_evidence_ids": [
+              "sustained:P-101:bearing_temp:06",
+              "sustained:P-101:bearing_temp:07",
+              "sustained:P-101:bearing_temp:08",
+              "sustained:P-101:bearing_temp:09",
+              "sustained:P-101:bearing_temp:10",
+              "sustained:P-101:bearing_temp:11",
+              "sustained:P-101:run_state:06",
+              "sustained:P-101:run_state:07",
+              "sustained:P-101:run_state:08",
+              "sustained:P-101:run_state:09",
+              "sustained:P-101:run_state:10",
+              "sustained:P-101:run_state:11"
+            ],
+            "contradicting_evidence_ids": [],
+            "status": "unverified"
+          }
+        ],
+        "all_data_quality_findings": [],
+        "all_evidence_gaps": [
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "limitations": [
+          "模型可能遗漏重要观察；完整报告仍需人工复核。",
+          "引用存在不证明原始报告结论或手册内容在语义上正确。"
+        ]
+      }
+    },
+    {
+      "case": "jump",
+      "status": "selected",
+      "seconds": 0.46,
+      "source_texts_preserved": true,
+      "all_gaps_preserved": true,
+      "all_quality_findings_preserved": true,
+      "all_unverified_hypotheses_preserved": true,
+      "result": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "mode": "report_fact_selection",
+        "verified_semantics": false,
+        "synthetic": true,
+        "equipment_id": "P-101",
+        "scenario_id": "eval-2fd55788dc96-jump",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "historical_notice": "仅适用于报告所选时间窗口，不代表设备当前状态。",
+        "selected_observations": [
+          {
+            "observation_id": "OBS-001",
+            "text": "12 bearing temperature samples; range 59.8 to 140.0 degC",
+            "evidence_ids": [
+              "jump:P-101:bearing_temp:00",
+              "jump:P-101:bearing_temp:01",
+              "jump:P-101:bearing_temp:02",
+              "jump:P-101:bearing_temp:03",
+              "jump:P-101:bearing_temp:04",
+              "jump:P-101:bearing_temp:05",
+              "jump:P-101:bearing_temp:06",
+              "jump:P-101:bearing_temp:07",
+              "jump:P-101:bearing_temp:08",
+              "jump:P-101:bearing_temp:09",
+              "jump:P-101:bearing_temp:10",
+              "jump:P-101:bearing_temp:11"
+            ]
+          }
+        ],
+        "unselected_observation_count": 0,
+        "all_unverified_hypotheses": [],
+        "all_data_quality_findings": [
+          {
+            "type": "suspect_jump",
+            "rule_version": "synthetic-quality-1.0",
+            "evidence_ids": [
+              "jump:P-101:bearing_temp:05",
+              "jump:P-101:bearing_temp:06",
+              "jump:P-101:bearing_temp:07"
+            ],
+            "affected_event_ids": [
+              "jump:P-101:bearing_temp:06"
+            ],
+            "description": "Isolated temperature spike; verify the measurement chain and possible process change."
+          }
+        ],
+        "all_evidence_gaps": [
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "Data-quality candidates affect some measurements; verify before relying on them",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "limitations": [
+          "模型可能遗漏重要观察；完整报告仍需人工复核。",
+          "引用存在不证明原始报告结论或手册内容在语义上正确。"
+        ]
+      }
+    },
+    {
+      "case": "insufficient",
+      "status": "selected",
+      "seconds": 0.41,
+      "source_texts_preserved": true,
+      "all_gaps_preserved": true,
+      "all_quality_findings_preserved": true,
+      "all_unverified_hypotheses_preserved": true,
+      "result": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "mode": "report_fact_selection",
+        "verified_semantics": false,
+        "synthetic": true,
+        "equipment_id": "P-101",
+        "scenario_id": "eval-2fd55788dc96-insufficient",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "historical_notice": "仅适用于报告所选时间窗口，不代表设备当前状态。",
+        "selected_observations": [
+          {
+            "observation_id": "OBS-001",
+            "text": "2 bearing temperature samples; range 59.9 to 60.1 degC",
+            "evidence_ids": [
+              "insufficient:P-101:bearing_temp:00",
+              "insufficient:P-101:bearing_temp:01"
+            ]
+          }
+        ],
+        "unselected_observation_count": 0,
+        "all_unverified_hypotheses": [],
+        "all_data_quality_findings": [],
+        "all_evidence_gaps": [
+          "bearing_temp has 10 missing sample seconds",
+          "run_state has 10 missing sample seconds",
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "limitations": [
+          "模型可能遗漏重要观察；完整报告仍需人工复核。",
+          "引用存在不证明原始报告结论或手册内容在语义上正确。"
+        ]
+      }
+    }
+  ],
+  "ui_check": {
+    "ui_exception_count": 0,
+    "ui_error_count": 0,
+    "mode": "report_fact_selection",
+    "provider": "local_ollama",
+    "selected_observation_count": 2,
+    "unselected_count": 0,
+    "all_gaps_preserved": true,
+    "review_status": "pending",
+    "session_review_created": false
+  },
+  "scope": "Four developer-authored synthetic cases and one UI call using a real local small model. No independent or real-equipment validation.",
+  "limitations": [
+    "model can omit important observations; unselected count and complete source report remain visible",
+    "program copies original report content and mandatory gaps without proving their semantic correctness",
+    "report generation and record provenance must still be validated",
+    "model chooses observations only and cannot change review or create tasks"
+  ]
+}

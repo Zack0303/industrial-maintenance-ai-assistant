@@ -1,0 +1,8 @@
+{"synthetic":true,"rule_version":"example-1.0","window":"[2026-01-01T00:00:00Z, 2026-01-01T00:00:12Z)","target":"P-101","cases":[
+ {"id":"normal","label":"正常","expected":"12 个温度样本，无预设异常；不能证明设备健康。"},
+ {"id":"sustained","label":"持续状态异常","expected":"后 6 秒温度为 85 degC，超过示例阈值 80 degC 且连续 6 样本；设备异常候选，需复核。"},
+ {"id":"jump","label":"数据跳变","expected":"第 6 秒出现 140 degC 的孤立跳变并标记 suspect_jump；数据质量候选，不得直接判定设备故障。"},
+ {"id":"freeze","label":"冻结","expected":"第 4–11 秒读数恒为 60，且运行状态为 1；末样本标记 suspect_frozen，仅为质量候选。"},
+ {"id":"offline","label":"掉线","expected":"第 6 秒起设备全部测点缺失；仅证明预设缺测，掉线原因未知，不推断缺失期设备状态。"},
+ {"id":"insufficient","label":"证据不足","expected":"仅前 2 秒有数据；不得判断完整窗口或提出已确认根因，请求补采及人工复核。"}
+]}

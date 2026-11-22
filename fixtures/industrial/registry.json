@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0", "synthetic": true,
+  "sampling_seconds": 1,
+  "devices": [
+    {"equipment_id":"P-101","alias":"feed-pump-a","model":"SYN-P100","manual_id":"MAN-SYN-P100-1.0","points":["bearing_temp","vibration_rms","motor_current","run_state"]},
+    {"equipment_id":"P-102","alias":"feed-pump-b","model":"SYN-P100","manual_id":"MAN-SYN-P100-1.0","points":["bearing_temp","vibration_rms","motor_current","run_state"]},
+    {"equipment_id":"P-103","alias":"transfer-pump","model":"SYN-P200","manual_id":"MAN-SYN-P200-1.0","points":["bearing_temp","vibration_rms","motor_current","run_state"]}
+  ],
+  "points": {
+    "bearing_temp":{"component":"drive_end_bearing","unit":"degC","type":"number","simulation_baseline":60},
+    "vibration_rms":{"component":"pump_bearing","unit":"mm/s","type":"number","simulation_baseline":2.0},
+    "motor_current":{"component":"motor","unit":"A","type":"number","simulation_baseline":10.0},
+    "run_state":{"component":"pump","unit":"1","type":"integer","allowed":[0,1],"simulation_baseline":1}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "model_version": "synthetic-iforest-3.0",
+  "training_set": "2026-11-21-trajectories-v3.json.gz / training",
+  "range_definition": "minimum and maximum of training trajectory non-overlapping 12-second current means; hard abstention, not a full OOD detector",
+  "current_mean_training_min": 5.65525,
+  "current_mean_training_max": 9.013583333333333,
+  "model_sha256": "2ee3af3befbeb9aeb9f2ca7a71d6088bcfc7c31a8ef34864cfbc3f6ce130fef7"
+}

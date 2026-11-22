@@ -1,0 +1,4804 @@
+{
+  "synthetic": true,
+  "run_id": "eval-2fd55788dc96",
+  "seed": 42,
+  "purpose": "developer-authored regression, not industrial accuracy",
+  "cases": [
+    {
+      "name": "normal",
+      "synthetic_inputs": [
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:00",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.8,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:00",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:00",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:00",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:01",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.8,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:01",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:01",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:01",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:02",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:02",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:02",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:02",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:03",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:03",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:03",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:03",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:04",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:04",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:04",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:04",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:05",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:05",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:05",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:05",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:06",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:06",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:06",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:06",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:07",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:07",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:07",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:07",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:08",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:08",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:08",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:08",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:09",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:09",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:09",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:09",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:10",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:10",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:10",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:10",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:bearing_temp:11",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:vibration_rms:11",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:motor_current:11",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-normal",
+          "event_id": "normal:P-101:run_state:11",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "expected": {
+        "quality": [],
+        "hypotheses": 0,
+        "missing": 0
+      },
+      "actual": {
+        "quality": [],
+        "hypotheses": 0,
+        "missing": 0
+      },
+      "references_in_window": true,
+      "passed": true,
+      "report": {
+        "synthetic": true,
+        "investigation_id": "d63108a9-8d93-4df2-a8e5-31f31a785b06",
+        "scenario_id": "eval-2fd55788dc96-normal",
+        "equipment_id": "P-101",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "rule_version": "example-1.0",
+        "generation_method": "deterministic synthetic template",
+        "observations": [
+          {
+            "text": "12 bearing temperature samples; range 59.8 to 60.2 degC",
+            "evidence_ids": [
+              "normal:P-101:bearing_temp:00",
+              "normal:P-101:bearing_temp:01",
+              "normal:P-101:bearing_temp:02",
+              "normal:P-101:bearing_temp:03",
+              "normal:P-101:bearing_temp:04",
+              "normal:P-101:bearing_temp:05",
+              "normal:P-101:bearing_temp:06",
+              "normal:P-101:bearing_temp:07",
+              "normal:P-101:bearing_temp:08",
+              "normal:P-101:bearing_temp:09",
+              "normal:P-101:bearing_temp:10",
+              "normal:P-101:bearing_temp:11"
+            ],
+            "metric": "bearing_temp"
+          }
+        ],
+        "hypotheses": [],
+        "data_quality": [
+          {
+            "metric": "bearing_temp",
+            "records": 12,
+            "missing_seconds": 0,
+            "flags": {
+              "stale": 12
+            }
+          },
+          {
+            "metric": "run_state",
+            "records": 12,
+            "missing_seconds": 0,
+            "flags": {
+              "stale": 12
+            }
+          }
+        ],
+        "quality_findings": [],
+        "gaps": [
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "recommendations": [
+          "A qualified engineer should review the source data and applicable site procedures before deciding any action."
+        ],
+        "document_evidence": [
+          {
+            "document_id": "MAN-SYN-P100-1.0",
+            "version": "1.0",
+            "model": "SYN-P100",
+            "section_id": "S1",
+            "text": "虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。"
+          }
+        ],
+        "work_order_evidence": [
+          {
+            "id": "WO-DEMO-001",
+            "equipment_id": "P-101",
+            "observation": "Synthetic example: operator reported pump vibration.",
+            "synthetic": true,
+            "source": "synthetic mock work orders",
+            "observed_at": "2025-12-20T10:00:00Z",
+            "timestamp_basis": "synthetic_fixture"
+          }
+        ],
+        "review": {
+          "status": "pending",
+          "reviewer": null,
+          "reviewed_at": null
+        },
+        "tool_trace": [
+          {
+            "tool": "get_equipment",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "bearing_temp",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "run_state",
+            "status": "ok"
+          },
+          {
+            "tool": "retrieve_manual",
+            "status": "ok"
+          },
+          {
+            "tool": "search_work_orders",
+            "status": "ok"
+          }
+        ],
+        "evidence_records": [
+          {
+            "event_id": "normal:P-101:bearing_temp:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 59.8,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4655,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 59.8,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4659,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4663,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4667,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4671,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4675,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:06",
+            "source_timestamp": "2026-01-01T00:00:06+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4679,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:07",
+            "source_timestamp": "2026-01-01T00:00:07+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4683,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:08",
+            "source_timestamp": "2026-01-01T00:00:08+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4687,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:09",
+            "source_timestamp": "2026-01-01T00:00:09+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4691,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:10",
+            "source_timestamp": "2026-01-01T00:00:10+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4695,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:bearing_temp:11",
+            "source_timestamp": "2026-01-01T00:00:11+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4699,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "normal:P-101:run_state:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4658,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4662,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4666,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4670,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4674,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4678,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:06",
+            "source_timestamp": "2026-01-01T00:00:06+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4682,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:07",
+            "source_timestamp": "2026-01-01T00:00:07+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4686,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:08",
+            "source_timestamp": "2026-01-01T00:00:08+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4690,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:09",
+            "source_timestamp": "2026-01-01T00:00:09+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4694,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:10",
+            "source_timestamp": "2026-01-01T00:00:10+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4698,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "normal:P-101:run_state:11",
+            "source_timestamp": "2026-01-01T00:00:11+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4702,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          }
+        ],
+        "work_order_context": {
+          "status": "ok",
+          "window_start": "2025-12-02T00:00:00+00:00",
+          "window_end_exclusive": "2026-01-01T00:00:00+00:00",
+          "truncated": false
+        },
+        "workflow": "langgraph + local read-only MCP + deterministic template"
+      }
+    },
+    {
+      "name": "sustained",
+      "synthetic_inputs": [
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:00",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:00",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:00",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:00",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:01",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:01",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:01",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:01",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:02",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:02",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:02",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:02",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:03",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:03",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:03",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:03",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:04",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:04",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:04",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:04",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:05",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.8,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:05",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:05",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:05",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:06",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 85.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:06",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:06",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:06",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:07",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 85.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:07",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:07",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:07",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:08",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 85.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:08",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:08",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:08",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:09",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 85.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:09",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:09",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:09",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:10",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 85.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:10",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:10",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:10",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:bearing_temp:11",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 85.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:vibration_rms:11",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:motor_current:11",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-sustained",
+          "event_id": "sustained:P-101:run_state:11",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "expected": {
+        "quality": [],
+        "hypotheses": 1,
+        "missing": 0
+      },
+      "actual": {
+        "quality": [],
+        "hypotheses": 1,
+        "missing": 0
+      },
+      "references_in_window": true,
+      "passed": true,
+      "report": {
+        "synthetic": true,
+        "investigation_id": "39f1b4af-9022-4838-a3d6-074858cb6fe8",
+        "scenario_id": "eval-2fd55788dc96-sustained",
+        "equipment_id": "P-101",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "rule_version": "example-1.0",
+        "generation_method": "deterministic synthetic template",
+        "observations": [
+          {
+            "text": "12 bearing temperature samples; range 59.8 to 85.0 degC",
+            "evidence_ids": [
+              "sustained:P-101:bearing_temp:00",
+              "sustained:P-101:bearing_temp:01",
+              "sustained:P-101:bearing_temp:02",
+              "sustained:P-101:bearing_temp:03",
+              "sustained:P-101:bearing_temp:04",
+              "sustained:P-101:bearing_temp:05",
+              "sustained:P-101:bearing_temp:06",
+              "sustained:P-101:bearing_temp:07",
+              "sustained:P-101:bearing_temp:08",
+              "sustained:P-101:bearing_temp:09",
+              "sustained:P-101:bearing_temp:10",
+              "sustained:P-101:bearing_temp:11"
+            ],
+            "metric": "bearing_temp"
+          },
+          {
+            "text": "Six consecutive running samples exceed fictional 80 degC threshold",
+            "evidence_ids": [
+              "sustained:P-101:bearing_temp:06",
+              "sustained:P-101:bearing_temp:07",
+              "sustained:P-101:bearing_temp:08",
+              "sustained:P-101:bearing_temp:09",
+              "sustained:P-101:bearing_temp:10",
+              "sustained:P-101:bearing_temp:11",
+              "sustained:P-101:run_state:06",
+              "sustained:P-101:run_state:07",
+              "sustained:P-101:run_state:08",
+              "sustained:P-101:run_state:09",
+              "sustained:P-101:run_state:10",
+              "sustained:P-101:run_state:11"
+            ],
+            "rule_version": "example-1.0"
+          }
+        ],
+        "hypotheses": [
+          {
+            "text": "Bearing or measurement chain may need inspection; cause unconfirmed",
+            "supporting_evidence_ids": [
+              "sustained:P-101:bearing_temp:06",
+              "sustained:P-101:bearing_temp:07",
+              "sustained:P-101:bearing_temp:08",
+              "sustained:P-101:bearing_temp:09",
+              "sustained:P-101:bearing_temp:10",
+              "sustained:P-101:bearing_temp:11",
+              "sustained:P-101:run_state:06",
+              "sustained:P-101:run_state:07",
+              "sustained:P-101:run_state:08",
+              "sustained:P-101:run_state:09",
+              "sustained:P-101:run_state:10",
+              "sustained:P-101:run_state:11"
+            ],
+            "contradicting_evidence_ids": [],
+            "status": "unverified"
+          }
+        ],
+        "data_quality": [
+          {
+            "metric": "bearing_temp",
+            "records": 12,
+            "missing_seconds": 0,
+            "flags": {
+              "stale": 12
+            }
+          },
+          {
+            "metric": "run_state",
+            "records": 12,
+            "missing_seconds": 0,
+            "flags": {
+              "stale": 12
+            }
+          }
+        ],
+        "quality_findings": [],
+        "gaps": [
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "recommendations": [
+          "A qualified engineer should review the source data and applicable site procedures before deciding any action."
+        ],
+        "document_evidence": [
+          {
+            "document_id": "MAN-SYN-P100-1.0",
+            "version": "1.0",
+            "model": "SYN-P100",
+            "section_id": "S1",
+            "text": "虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。"
+          }
+        ],
+        "work_order_evidence": [
+          {
+            "id": "WO-DEMO-001",
+            "equipment_id": "P-101",
+            "observation": "Synthetic example: operator reported pump vibration.",
+            "synthetic": true,
+            "source": "synthetic mock work orders",
+            "observed_at": "2025-12-20T10:00:00Z",
+            "timestamp_basis": "synthetic_fixture"
+          }
+        ],
+        "review": {
+          "status": "pending",
+          "reviewer": null,
+          "reviewed_at": null
+        },
+        "tool_trace": [
+          {
+            "tool": "get_equipment",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "bearing_temp",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "run_state",
+            "status": "ok"
+          },
+          {
+            "tool": "retrieve_manual",
+            "status": "ok"
+          },
+          {
+            "tool": "search_work_orders",
+            "status": "ok"
+          }
+        ],
+        "evidence_records": [
+          {
+            "event_id": "sustained:P-101:bearing_temp:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4703,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4707,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4711,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4715,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4719,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 59.8,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4723,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:06",
+            "source_timestamp": "2026-01-01T00:00:06+00:00",
+            "value": 85.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4727,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:07",
+            "source_timestamp": "2026-01-01T00:00:07+00:00",
+            "value": 85.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4731,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:08",
+            "source_timestamp": "2026-01-01T00:00:08+00:00",
+            "value": 85.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4735,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:09",
+            "source_timestamp": "2026-01-01T00:00:09+00:00",
+            "value": 85.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4739,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:10",
+            "source_timestamp": "2026-01-01T00:00:10+00:00",
+            "value": 85.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4743,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:bearing_temp:11",
+            "source_timestamp": "2026-01-01T00:00:11+00:00",
+            "value": 85.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4747,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4706,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4710,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4714,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4718,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4722,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4726,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:06",
+            "source_timestamp": "2026-01-01T00:00:06+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4730,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:07",
+            "source_timestamp": "2026-01-01T00:00:07+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4734,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:08",
+            "source_timestamp": "2026-01-01T00:00:08+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4738,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:09",
+            "source_timestamp": "2026-01-01T00:00:09+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4742,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:10",
+            "source_timestamp": "2026-01-01T00:00:10+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4746,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "sustained:P-101:run_state:11",
+            "source_timestamp": "2026-01-01T00:00:11+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4750,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          }
+        ],
+        "work_order_context": {
+          "status": "ok",
+          "window_start": "2025-12-02T00:00:00+00:00",
+          "window_end_exclusive": "2026-01-01T00:00:00+00:00",
+          "truncated": false
+        },
+        "workflow": "langgraph + local read-only MCP + deterministic template"
+      }
+    },
+    {
+      "name": "jump",
+      "synthetic_inputs": [
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:00",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:00",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:00",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:00",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:01",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.8,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:01",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:01",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:01",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:02",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.8,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:02",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:02",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:02",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:03",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:03",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:03",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:03",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:04",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:04",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:04",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:04",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:05",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:05",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:05",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:05",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:06",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 140.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:06",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:06",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:06",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:07",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:07",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:07",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:07",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:08",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:08",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:08",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:08",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:09",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:09",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:09",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:09",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:10",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:10",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:10",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:10",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:bearing_temp:11",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:vibration_rms:11",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:motor_current:11",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-jump",
+          "event_id": "jump:P-101:run_state:11",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "expected": {
+        "quality": [
+          "suspect_jump"
+        ],
+        "hypotheses": 0,
+        "missing": 0
+      },
+      "actual": {
+        "quality": [
+          "suspect_jump"
+        ],
+        "hypotheses": 0,
+        "missing": 0
+      },
+      "references_in_window": true,
+      "passed": true,
+      "report": {
+        "synthetic": true,
+        "investigation_id": "42f98cf0-6f2d-4cef-ae4e-776f7037fbe8",
+        "scenario_id": "eval-2fd55788dc96-jump",
+        "equipment_id": "P-101",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "rule_version": "example-1.0",
+        "generation_method": "deterministic synthetic template",
+        "observations": [
+          {
+            "text": "12 bearing temperature samples; range 59.8 to 140.0 degC",
+            "evidence_ids": [
+              "jump:P-101:bearing_temp:00",
+              "jump:P-101:bearing_temp:01",
+              "jump:P-101:bearing_temp:02",
+              "jump:P-101:bearing_temp:03",
+              "jump:P-101:bearing_temp:04",
+              "jump:P-101:bearing_temp:05",
+              "jump:P-101:bearing_temp:06",
+              "jump:P-101:bearing_temp:07",
+              "jump:P-101:bearing_temp:08",
+              "jump:P-101:bearing_temp:09",
+              "jump:P-101:bearing_temp:10",
+              "jump:P-101:bearing_temp:11"
+            ],
+            "metric": "bearing_temp"
+          }
+        ],
+        "hypotheses": [],
+        "data_quality": [
+          {
+            "metric": "bearing_temp",
+            "records": 12,
+            "missing_seconds": 0,
+            "flags": {
+              "stale": 12
+            }
+          },
+          {
+            "metric": "run_state",
+            "records": 12,
+            "missing_seconds": 0,
+            "flags": {
+              "stale": 12
+            }
+          }
+        ],
+        "quality_findings": [
+          {
+            "type": "suspect_jump",
+            "rule_version": "synthetic-quality-1.0",
+            "evidence_ids": [
+              "jump:P-101:bearing_temp:05",
+              "jump:P-101:bearing_temp:06",
+              "jump:P-101:bearing_temp:07"
+            ],
+            "affected_event_ids": [
+              "jump:P-101:bearing_temp:06"
+            ],
+            "description": "Isolated temperature spike; verify the measurement chain and possible process change."
+          }
+        ],
+        "gaps": [
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "Data-quality candidates affect some measurements; verify before relying on them",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "recommendations": [
+          "A qualified engineer should review the source data and applicable site procedures before deciding any action."
+        ],
+        "document_evidence": [
+          {
+            "document_id": "MAN-SYN-P100-1.0",
+            "version": "1.0",
+            "model": "SYN-P100",
+            "section_id": "S1",
+            "text": "虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。"
+          }
+        ],
+        "work_order_evidence": [
+          {
+            "id": "WO-DEMO-001",
+            "equipment_id": "P-101",
+            "observation": "Synthetic example: operator reported pump vibration.",
+            "synthetic": true,
+            "source": "synthetic mock work orders",
+            "observed_at": "2025-12-20T10:00:00Z",
+            "timestamp_basis": "synthetic_fixture"
+          }
+        ],
+        "review": {
+          "status": "pending",
+          "reviewer": null,
+          "reviewed_at": null
+        },
+        "tool_trace": [
+          {
+            "tool": "get_equipment",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "bearing_temp",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "run_state",
+            "status": "ok"
+          },
+          {
+            "tool": "retrieve_manual",
+            "status": "ok"
+          },
+          {
+            "tool": "search_work_orders",
+            "status": "ok"
+          }
+        ],
+        "evidence_records": [
+          {
+            "event_id": "jump:P-101:bearing_temp:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4751,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 59.8,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4755,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 59.8,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4759,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4763,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4767,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4771,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:06",
+            "source_timestamp": "2026-01-01T00:00:06+00:00",
+            "value": 140.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4775,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:07",
+            "source_timestamp": "2026-01-01T00:00:07+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4779,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:08",
+            "source_timestamp": "2026-01-01T00:00:08+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4783,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:09",
+            "source_timestamp": "2026-01-01T00:00:09+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4787,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:10",
+            "source_timestamp": "2026-01-01T00:00:10+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4791,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:bearing_temp:11",
+            "source_timestamp": "2026-01-01T00:00:11+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4795,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "jump:P-101:run_state:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4754,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4758,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4762,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4766,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4770,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4774,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:06",
+            "source_timestamp": "2026-01-01T00:00:06+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4778,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:07",
+            "source_timestamp": "2026-01-01T00:00:07+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4782,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:08",
+            "source_timestamp": "2026-01-01T00:00:08+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4786,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:09",
+            "source_timestamp": "2026-01-01T00:00:09+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4790,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:10",
+            "source_timestamp": "2026-01-01T00:00:10+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4794,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "jump:P-101:run_state:11",
+            "source_timestamp": "2026-01-01T00:00:11+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4798,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          }
+        ],
+        "work_order_context": {
+          "status": "ok",
+          "window_start": "2025-12-02T00:00:00+00:00",
+          "window_end_exclusive": "2026-01-01T00:00:00+00:00",
+          "truncated": false
+        },
+        "workflow": "langgraph + local read-only MCP + deterministic template"
+      }
+    },
+    {
+      "name": "freeze",
+      "synthetic_inputs": [
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:00",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:00",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:00",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:00",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:01",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:01",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:01",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:01",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:02",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:02",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:02",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:02",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:03",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.8,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:03",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:03",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:03",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:04",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:04",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:04",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:04",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:05",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:05",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:05",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:05",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:06",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:06",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:06",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:06",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:06Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:07",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:07",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:07",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:07",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:07Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:08",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:08",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:08",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:08",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:08Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:09",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:09",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:09",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:09",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:09Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:10",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:10",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:10",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:10",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:10Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:bearing_temp:11",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.0,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:vibration_rms:11",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:motor_current:11",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-freeze",
+          "event_id": "freeze:P-101:run_state:11",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:11Z"
+        }
+      ],
+      "expected": {
+        "quality": [
+          "suspect_frozen"
+        ],
+        "hypotheses": 0,
+        "missing": 0
+      },
+      "actual": {
+        "quality": [
+          "suspect_frozen"
+        ],
+        "hypotheses": 0,
+        "missing": 0
+      },
+      "references_in_window": true,
+      "passed": true,
+      "report": {
+        "synthetic": true,
+        "investigation_id": "66e2c40a-f596-4a6b-b0bb-0cfc863e52d9",
+        "scenario_id": "eval-2fd55788dc96-freeze",
+        "equipment_id": "P-101",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "rule_version": "example-1.0",
+        "generation_method": "deterministic synthetic template",
+        "observations": [
+          {
+            "text": "12 bearing temperature samples; range 59.8 to 60.2 degC",
+            "evidence_ids": [
+              "freeze:P-101:bearing_temp:00",
+              "freeze:P-101:bearing_temp:01",
+              "freeze:P-101:bearing_temp:02",
+              "freeze:P-101:bearing_temp:03",
+              "freeze:P-101:bearing_temp:04",
+              "freeze:P-101:bearing_temp:05",
+              "freeze:P-101:bearing_temp:06",
+              "freeze:P-101:bearing_temp:07",
+              "freeze:P-101:bearing_temp:08",
+              "freeze:P-101:bearing_temp:09",
+              "freeze:P-101:bearing_temp:10",
+              "freeze:P-101:bearing_temp:11"
+            ],
+            "metric": "bearing_temp"
+          }
+        ],
+        "hypotheses": [],
+        "data_quality": [
+          {
+            "metric": "bearing_temp",
+            "records": 12,
+            "missing_seconds": 0,
+            "flags": {
+              "stale": 12
+            }
+          },
+          {
+            "metric": "run_state",
+            "records": 12,
+            "missing_seconds": 0,
+            "flags": {
+              "stale": 12
+            }
+          }
+        ],
+        "quality_findings": [
+          {
+            "type": "suspect_frozen",
+            "rule_version": "synthetic-quality-1.0",
+            "evidence_ids": [
+              "freeze:P-101:bearing_temp:04",
+              "freeze:P-101:bearing_temp:05",
+              "freeze:P-101:bearing_temp:06",
+              "freeze:P-101:bearing_temp:07",
+              "freeze:P-101:bearing_temp:08",
+              "freeze:P-101:bearing_temp:09",
+              "freeze:P-101:bearing_temp:10",
+              "freeze:P-101:bearing_temp:11",
+              "freeze:P-101:run_state:04",
+              "freeze:P-101:run_state:05",
+              "freeze:P-101:run_state:06",
+              "freeze:P-101:run_state:07",
+              "freeze:P-101:run_state:08",
+              "freeze:P-101:run_state:09",
+              "freeze:P-101:run_state:10",
+              "freeze:P-101:run_state:11"
+            ],
+            "affected_event_ids": [
+              "freeze:P-101:bearing_temp:04",
+              "freeze:P-101:bearing_temp:05",
+              "freeze:P-101:bearing_temp:06",
+              "freeze:P-101:bearing_temp:07",
+              "freeze:P-101:bearing_temp:08",
+              "freeze:P-101:bearing_temp:09",
+              "freeze:P-101:bearing_temp:10",
+              "freeze:P-101:bearing_temp:11"
+            ],
+            "description": "Eight identical temperatures while running; a stable reading alone does not establish sensor failure."
+          }
+        ],
+        "gaps": [
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "Data-quality candidates affect some measurements; verify before relying on them",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "recommendations": [
+          "A qualified engineer should review the source data and applicable site procedures before deciding any action."
+        ],
+        "document_evidence": [
+          {
+            "document_id": "MAN-SYN-P100-1.0",
+            "version": "1.0",
+            "model": "SYN-P100",
+            "section_id": "S1",
+            "text": "虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。"
+          }
+        ],
+        "work_order_evidence": [
+          {
+            "id": "WO-DEMO-001",
+            "equipment_id": "P-101",
+            "observation": "Synthetic example: operator reported pump vibration.",
+            "synthetic": true,
+            "source": "synthetic mock work orders",
+            "observed_at": "2025-12-20T10:00:00Z",
+            "timestamp_basis": "synthetic_fixture"
+          }
+        ],
+        "review": {
+          "status": "pending",
+          "reviewer": null,
+          "reviewed_at": null
+        },
+        "tool_trace": [
+          {
+            "tool": "get_equipment",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "bearing_temp",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "run_state",
+            "status": "ok"
+          },
+          {
+            "tool": "retrieve_manual",
+            "status": "ok"
+          },
+          {
+            "tool": "search_work_orders",
+            "status": "ok"
+          }
+        ],
+        "evidence_records": [
+          {
+            "event_id": "freeze:P-101:bearing_temp:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4799,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4803,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4807,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 59.8,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4811,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 60.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4815,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 60.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4819,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:06",
+            "source_timestamp": "2026-01-01T00:00:06+00:00",
+            "value": 60.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4823,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:07",
+            "source_timestamp": "2026-01-01T00:00:07+00:00",
+            "value": 60.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4827,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:08",
+            "source_timestamp": "2026-01-01T00:00:08+00:00",
+            "value": 60.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4831,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:09",
+            "source_timestamp": "2026-01-01T00:00:09+00:00",
+            "value": 60.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4835,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:10",
+            "source_timestamp": "2026-01-01T00:00:10+00:00",
+            "value": 60.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4839,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:bearing_temp:11",
+            "source_timestamp": "2026-01-01T00:00:11+00:00",
+            "value": 60.0,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4843,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4802,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4806,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4810,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4814,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4818,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4822,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:06",
+            "source_timestamp": "2026-01-01T00:00:06+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4826,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:07",
+            "source_timestamp": "2026-01-01T00:00:07+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4830,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:08",
+            "source_timestamp": "2026-01-01T00:00:08+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4834,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:09",
+            "source_timestamp": "2026-01-01T00:00:09+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4838,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:10",
+            "source_timestamp": "2026-01-01T00:00:10+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4842,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "freeze:P-101:run_state:11",
+            "source_timestamp": "2026-01-01T00:00:11+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4846,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          }
+        ],
+        "work_order_context": {
+          "status": "ok",
+          "window_start": "2025-12-02T00:00:00+00:00",
+          "window_end_exclusive": "2026-01-01T00:00:00+00:00",
+          "truncated": false
+        },
+        "workflow": "langgraph + local read-only MCP + deterministic template"
+      }
+    },
+    {
+      "name": "offline",
+      "synthetic_inputs": [
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:bearing_temp:00",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:vibration_rms:00",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:motor_current:00",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:run_state:00",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:bearing_temp:01",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:vibration_rms:01",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:motor_current:01",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:run_state:01",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:bearing_temp:02",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:vibration_rms:02",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:motor_current:02",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.1,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:run_state:02",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:02Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:bearing_temp:03",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:vibration_rms:03",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.9,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:motor_current:03",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.8,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:run_state:03",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:03Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:bearing_temp:04",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:vibration_rms:04",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:motor_current:04",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 10.2,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:run_state:04",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:04Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:bearing_temp:05",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.2,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:vibration_rms:05",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.2,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:motor_current:05",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-offline",
+          "event_id": "offline:P-101:run_state:05",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:05Z"
+        }
+      ],
+      "expected": {
+        "quality": [],
+        "hypotheses": 0,
+        "missing": 6
+      },
+      "actual": {
+        "quality": [],
+        "hypotheses": 0,
+        "missing": 6
+      },
+      "references_in_window": true,
+      "passed": true,
+      "report": {
+        "synthetic": true,
+        "investigation_id": "911ae279-7873-4406-9ac9-af6aadc11f00",
+        "scenario_id": "eval-2fd55788dc96-offline",
+        "equipment_id": "P-101",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "rule_version": "example-1.0",
+        "generation_method": "deterministic synthetic template",
+        "observations": [
+          {
+            "text": "6 bearing temperature samples; range 59.9 to 60.2 degC",
+            "evidence_ids": [
+              "offline:P-101:bearing_temp:00",
+              "offline:P-101:bearing_temp:01",
+              "offline:P-101:bearing_temp:02",
+              "offline:P-101:bearing_temp:03",
+              "offline:P-101:bearing_temp:04",
+              "offline:P-101:bearing_temp:05"
+            ],
+            "metric": "bearing_temp"
+          }
+        ],
+        "hypotheses": [],
+        "data_quality": [
+          {
+            "metric": "bearing_temp",
+            "records": 6,
+            "missing_seconds": 6,
+            "flags": {
+              "stale": 6
+            }
+          },
+          {
+            "metric": "run_state",
+            "records": 6,
+            "missing_seconds": 6,
+            "flags": {
+              "stale": 6
+            }
+          }
+        ],
+        "quality_findings": [],
+        "gaps": [
+          "bearing_temp has 6 missing sample seconds",
+          "run_state has 6 missing sample seconds",
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "recommendations": [
+          "A qualified engineer should review the source data and applicable site procedures before deciding any action."
+        ],
+        "document_evidence": [
+          {
+            "document_id": "MAN-SYN-P100-1.0",
+            "version": "1.0",
+            "model": "SYN-P100",
+            "section_id": "S1",
+            "text": "虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。"
+          }
+        ],
+        "work_order_evidence": [
+          {
+            "id": "WO-DEMO-001",
+            "equipment_id": "P-101",
+            "observation": "Synthetic example: operator reported pump vibration.",
+            "synthetic": true,
+            "source": "synthetic mock work orders",
+            "observed_at": "2025-12-20T10:00:00Z",
+            "timestamp_basis": "synthetic_fixture"
+          }
+        ],
+        "review": {
+          "status": "pending",
+          "reviewer": null,
+          "reviewed_at": null
+        },
+        "tool_trace": [
+          {
+            "tool": "get_equipment",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "bearing_temp",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "run_state",
+            "status": "ok"
+          },
+          {
+            "tool": "retrieve_manual",
+            "status": "ok"
+          },
+          {
+            "tool": "search_work_orders",
+            "status": "ok"
+          }
+        ],
+        "evidence_records": [
+          {
+            "event_id": "offline:P-101:bearing_temp:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4847,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "offline:P-101:bearing_temp:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4851,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "offline:P-101:bearing_temp:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4855,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "offline:P-101:bearing_temp:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4859,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "offline:P-101:bearing_temp:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4863,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "offline:P-101:bearing_temp:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 60.2,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4867,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "offline:P-101:run_state:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4850,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "offline:P-101:run_state:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4854,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "offline:P-101:run_state:02",
+            "source_timestamp": "2026-01-01T00:00:02+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4858,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "offline:P-101:run_state:03",
+            "source_timestamp": "2026-01-01T00:00:03+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4862,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "offline:P-101:run_state:04",
+            "source_timestamp": "2026-01-01T00:00:04+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4866,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "offline:P-101:run_state:05",
+            "source_timestamp": "2026-01-01T00:00:05+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4870,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          }
+        ],
+        "work_order_context": {
+          "status": "ok",
+          "window_start": "2025-12-02T00:00:00+00:00",
+          "window_end_exclusive": "2026-01-01T00:00:00+00:00",
+          "truncated": false
+        },
+        "workflow": "langgraph + local read-only MCP + deterministic template"
+      }
+    },
+    {
+      "name": "insufficient",
+      "synthetic_inputs": [
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-insufficient",
+          "event_id": "insufficient:P-101:bearing_temp:00",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 59.9,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-insufficient",
+          "event_id": "insufficient:P-101:vibration_rms:00",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 1.8,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-insufficient",
+          "event_id": "insufficient:P-101:motor_current:00",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-insufficient",
+          "event_id": "insufficient:P-101:run_state:00",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:00Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-insufficient",
+          "event_id": "insufficient:P-101:bearing_temp:01",
+          "equipment_id": "P-101",
+          "metric": "bearing_temp",
+          "value": 60.1,
+          "unit": "degC",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-insufficient",
+          "event_id": "insufficient:P-101:vibration_rms:01",
+          "equipment_id": "P-101",
+          "metric": "vibration_rms",
+          "value": 2.1,
+          "unit": "mm/s",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-insufficient",
+          "event_id": "insufficient:P-101:motor_current:01",
+          "equipment_id": "P-101",
+          "metric": "motor_current",
+          "value": 9.9,
+          "unit": "A",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        },
+        {
+          "schema_version": "1.0.0",
+          "synthetic": true,
+          "scenario_id": "eval-2fd55788dc96-insufficient",
+          "event_id": "insufficient:P-101:run_state:01",
+          "equipment_id": "P-101",
+          "metric": "run_state",
+          "value": 1,
+          "unit": "1",
+          "source_timestamp": "2026-01-01T00:00:01Z"
+        }
+      ],
+      "expected": {
+        "quality": [],
+        "hypotheses": 0,
+        "missing": 10
+      },
+      "actual": {
+        "quality": [],
+        "hypotheses": 0,
+        "missing": 10
+      },
+      "references_in_window": true,
+      "passed": true,
+      "report": {
+        "synthetic": true,
+        "investigation_id": "cb01033e-0491-42c5-ba32-817ae62bacc9",
+        "scenario_id": "eval-2fd55788dc96-insufficient",
+        "equipment_id": "P-101",
+        "window_start": "2026-01-01T00:00:00+00:00",
+        "window_end_exclusive": "2026-01-01T00:00:12+00:00",
+        "rule_version": "example-1.0",
+        "generation_method": "deterministic synthetic template",
+        "observations": [
+          {
+            "text": "2 bearing temperature samples; range 59.9 to 60.1 degC",
+            "evidence_ids": [
+              "insufficient:P-101:bearing_temp:00",
+              "insufficient:P-101:bearing_temp:01"
+            ],
+            "metric": "bearing_temp"
+          }
+        ],
+        "hypotheses": [],
+        "data_quality": [
+          {
+            "metric": "bearing_temp",
+            "records": 2,
+            "missing_seconds": 10,
+            "flags": {
+              "stale": 2
+            }
+          },
+          {
+            "metric": "run_state",
+            "records": 2,
+            "missing_seconds": 10,
+            "flags": {
+              "stale": 2
+            }
+          }
+        ],
+        "quality_findings": [],
+        "gaps": [
+          "bearing_temp has 10 missing sample seconds",
+          "run_state has 10 missing sample seconds",
+          "Historical or delayed samples are stale for current-state claims; window observations are historical",
+          "No independent sensor verification or real maintenance history"
+        ],
+        "recommendations": [
+          "A qualified engineer should review the source data and applicable site procedures before deciding any action."
+        ],
+        "document_evidence": [
+          {
+            "document_id": "MAN-SYN-P100-1.0",
+            "version": "1.0",
+            "model": "SYN-P100",
+            "section_id": "S1",
+            "text": "虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。"
+          }
+        ],
+        "work_order_evidence": [
+          {
+            "id": "WO-DEMO-001",
+            "equipment_id": "P-101",
+            "observation": "Synthetic example: operator reported pump vibration.",
+            "synthetic": true,
+            "source": "synthetic mock work orders",
+            "observed_at": "2025-12-20T10:00:00Z",
+            "timestamp_basis": "synthetic_fixture"
+          }
+        ],
+        "review": {
+          "status": "pending",
+          "reviewer": null,
+          "reviewed_at": null
+        },
+        "tool_trace": [
+          {
+            "tool": "get_equipment",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "bearing_temp",
+            "status": "ok"
+          },
+          {
+            "tool": "query_metrics",
+            "metric": "run_state",
+            "status": "ok"
+          },
+          {
+            "tool": "retrieve_manual",
+            "status": "ok"
+          },
+          {
+            "tool": "search_work_orders",
+            "status": "ok"
+          }
+        ],
+        "evidence_records": [
+          {
+            "event_id": "insufficient:P-101:bearing_temp:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 59.9,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4871,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "insufficient:P-101:bearing_temp:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 60.1,
+            "unit": "degC",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4875,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/bearing_temp",
+            "metric": "bearing_temp"
+          },
+          {
+            "event_id": "insufficient:P-101:run_state:00",
+            "source_timestamp": "2026-01-01T00:00:00+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4874,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          },
+          {
+            "event_id": "insufficient:P-101:run_state:01",
+            "source_timestamp": "2026-01-01T00:00:01+00:00",
+            "value": 1.0,
+            "unit": "1",
+            "quality_flags": [
+              "stale"
+            ],
+            "delivery_id": 4878,
+            "source": "mqtt",
+            "source_point": "synthetic/P-101/run_state",
+            "metric": "run_state"
+          }
+        ],
+        "work_order_context": {
+          "status": "ok",
+          "window_start": "2025-12-02T00:00:00+00:00",
+          "window_end_exclusive": "2026-01-01T00:00:00+00:00",
+          "truncated": false
+        },
+        "workflow": "langgraph + local read-only MCP + deterministic template"
+      }
+    }
+  ]
+}

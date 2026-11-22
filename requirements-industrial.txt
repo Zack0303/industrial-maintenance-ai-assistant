@@ -1,0 +1,6 @@
+# Local synthetic MQTT/TimescaleDB integration; Python 3.10+
+paho-mqtt==2.1.0
+psycopg[binary]==3.2.3
+
+# Local synthetic OPC UA snapshot; no production access
+asyncua==1.1.5

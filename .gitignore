@@ -10,3 +10,8 @@ __pycache__/
 .models/
 .venv-mcp/
 .venv-full/
+
+# Local-only synthetic database credential and generated ML binaries
+.local/
+evaluation/ml/results/*.joblib
+evaluation/ml/results/*.gz

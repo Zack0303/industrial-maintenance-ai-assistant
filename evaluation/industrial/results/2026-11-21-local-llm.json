@@ -1,0 +1,64 @@
+{
+  "synthetic": true,
+  "scenario": "sustained",
+  "runtime": "Ollama 0.34.0 loopback with cloud disabled",
+  "runtime_archive_sha256": "dd12b00bcce2d6551178e67ada90d5af9f75bdb54a118b96655250fa3e8ef734",
+  "model": "qwen2.5:0.5b",
+  "model_blob_sha256": "c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+  "input": "evaluation/industrial/results/2026-11-19-history-seed42.json / sustained",
+  "baseline_first_attempt": {
+    "synthetic": true,
+    "case": "sustained",
+    "model": "qwen2.5:0.5b",
+    "seconds": 11.02,
+    "status": "failed",
+    "error_type": "ExplanationError",
+    "error": "The explanation has an invalid shape."
+  },
+  "baseline_second_attempt": {
+    "status": "rejected_invalid_shape",
+    "model_content": "{\n  \"synthetic\": true,\n  \"equipment_id\": \"P-101\",\n  \"scenario_id\": \"eval-2fd55788dc96-sustained\",\n  \"window_start\": \"2026-01-01T00:00:00+00:00\",\n  \"window_end_exclusive\": \"2026-01-01T00:00:12+00:00\",\n  \"observations\": [\n    {\n      \"text\": \"12 bearing temperature samples; range 59.8 to 85.0 degC\",\n      \"evidence_ids\": [\"sustained:P-101:bearing_temp:00\", \"sustained:P-101:bearing_temp:01\", \"sustained:P-101:bearing_temp:02\", \"sustained:P-101:bearing_temp:03\", \"sustained:P-101:bearing_temp:04\", \"sustained:P-101:bearing_temp:05\", \"sustained:P-101:bearing_temp:06\", \"sustained:P-101:bearing_temp:07\", \"sustained:P-101:bearing_temp:08\", \"sustained:P-101:bearing_temp:09\", \"sustained:P-101:bearing_temp:10\", \"sustained:P-101:bearing_temp:11\"],\n      \"metric\": \"bearing_temp\"\n    },\n    {\n      \"text\": \"Six consecutive running samples exceed fictional 80 degC threshold\",\n      \"evidence_ids\": [\"sustained:P-101:bearing_temp:06\", \"sustained:P-101:bearing_temp:07\", \"sustained:P-101:bearing_temp:08\", \"sustained:P-101:bearing_temp:09\", \"sustained:P-101:bearing_temp:10\", \"sustained:P-101:bearing_temp:11\", \"sustained:P-101:run_state:06\", \"sustained:P-101:run_state:07\", \"sustained:P-101:run_state:08\", \"sustained:P-101:run_state:09\", \"sustained:P-101:run_state:10\", \"sustained:P-101:run_state:11\"],\n      \"rule_version\": \"example-1.0\"\n    }\n  ],\n  \"hypotheses\": [\n    {\n      \"text\": \"Bearing or measurement chain may need inspection; cause unconfirmed\",\n      \"supporting_evidence_ids\": [\"sustained:P-101:bearing_temp:06\", \"sustained:P-101:bearing_temp:07\", \"sustained:P-101:bearing_temp:08\", \"sustained:P-101:bearing_temp:09\", \"sustained:P-101:bearing_temp:10\", \"sustained:P-101:bearing_temp:11\", \"sustained:P-101:run_state:06\", \"sustained:P-101:run_state:07\", \"sustained:P-101:run_state:08\", \"sustained:P-101:run_state:09\", \"sustained:P-101:run_state:10\", \"sustained:P-101:run_state:11\"],\n      \"contradicting_evidence_ids\": [],\n      \"status\": \"unverified\"\n    }\n  ],\n  \"quality_findings\": [],\n  \"gaps\": [\n    \"Historical or delayed samples are stale for current-state claims; window observations are historical\",\n    \"No independent sensor verification or real maintenance history\"\n  ],\n  \"manuals\": [\n    {\n      \"document_id\": \"MAN-SYN-P100-1.0\",\n      \"version\": \"1.0\",\n      \"model\": \"SYN-P100\",\n      \"section_id\": \"S1\",\n      \"text\": \"虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。\"\n    }\n  ],\n  \"records\": [\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:00\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:00+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:01\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:01+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:02\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:02+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:03\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:03+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:04\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:04+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:05\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:05+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:06\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:06+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:07\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:07+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:08\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:08+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:09\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:09+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:10\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:10+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    },\n    {\n      \"event_id\": \"sustained:P-101:bearing_temp:11\",\n      \"metric\": \"bearing_temp\",\n      \"source_timestamp\": \"2026-01-01T00:00:11+00:00\",\n      \"value\": 60.1,\n      \"unit\": \"degC\",\n      \"quality_flags\": [\"stale\"]\n    }\n  ]\n}"
+  },
+  "json_schema_attempt": {
+    "synthetic": true,
+    "case": "sustained",
+    "model": "qwen2.5:0.5b",
+    "seconds": 3.07,
+    "status": "accepted_by_shape_and_id_checks",
+    "result": {
+      "provider": "local_ollama",
+      "model": "qwen2.5:0.5b",
+      "verified_semantics": false,
+      "explanation": "The synthetic report contains a series of observations and hypotheses about the bearing temperature and measurement chain. The observations are historical and stale, and the hypotheses are based on the current state claims. The manual section mentions that the data is fictional and not real.",
+      "evidence_ids": [
+        "sustained:P-101:bearing_temp:00",
+        "sustained:P-101:bearing_temp:01",
+        "sustained:P-101:bearing_temp:02",
+        "sustained:P-101:bearing_temp:03",
+        "sustained:P-101:bearing_temp:04",
+        "sustained:P-101:bearing_temp:05",
+        "sustained:P-101:bearing_temp:06",
+        "sustained:P-101:bearing_temp:07",
+        "sustained:P-101:bearing_temp:08",
+        "sustained:P-101:bearing_temp:09",
+        "sustained:P-101:bearing_temp:10",
+        "sustained:P-101:bearing_temp:11",
+        "sustained:P-101:run_state:06",
+        "sustained:P-101:run_state:07",
+        "sustained:P-101:run_state:08",
+        "sustained:P-101:run_state:09",
+        "sustained:P-101:run_state:10",
+        "sustained:P-101:run_state:11"
+      ],
+      "uncertainties": [
+        "The data is fictional and not real, and the manual section mentions that the data is synthetic. The observations are historical and stale, and the hypotheses are based on the current state claims. The manual section mentions that the data is fictional and not real."
+      ]
+    }
+  },
+  "manual_review": "Schema-constrained response used existing IDs but was in English despite a Chinese instruction and described the hypotheses as based on current-state claims. Input explicitly said observations were historical/stale, so this wording is potentially misleading. Reference validity does not establish semantic support.",
+  "limitations": [
+    "One synthetic case, one small local model; not accuracy, safety or production validation",
+    "Real LLM explanation remains unreviewed, does not change report, task or review",
+    "Cold start, hardware, model version and output can vary"
+  ]
+}
