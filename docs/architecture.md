@@ -41,3 +41,7 @@ This is a target only. The current industrial workflow does not run a machine-le
 ## 2026-11-23 combined synthetic evaluation
 
 The existing architecture was exercised in one isolated run from synthetic MQTT to MCP/LangGraph reports, actual local Ollama observation selection, and separately scripted simulated reviews/tasks. A separate Streamlit AppTest exercised the current-time alarm-to-investigation-to-local-model-to-simulated-review path. This is validation of existing boundaries, not an additional model-driven diagnostic or production deployment. See [evaluation](../evaluation/industrial/results/2026-11-23-evaluation-summary.md).
+
+## 2026-11-23 model-selection presentation and challenge
+
+The UI presents copied selected observations and a visible omission count, retaining original manual references, quality candidates, hypotheses and evidence gaps. Local service failure clears the previous selection and leaves the original report and review intact. A separate research-only free-text experiment exposed unsupported statements; it is not connected to the user-facing investigation. See [synthetic challenge](../evaluation/industrial/results/2026-11-23-local-model-challenge-summary.md).

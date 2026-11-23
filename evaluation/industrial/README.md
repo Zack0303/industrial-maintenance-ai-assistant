@@ -33,3 +33,6 @@ Saved output: [offline evidence audit](results/2026-11-21-evidence-audit.json). 
 ## 2026-11-23 同次本地模型链路
 
 [评估说明](results/2026-11-23-evaluation-summary.md)与[完整结果](results/2026-11-23-end-to-end-local-model.json)记录七类自编合成场景；[有限证据核对](results/2026-11-23-evidence-audit.json)和[实时告警到界面及模型](results/2026-11-23-live-ui-model.json)分别保存。模型只选择已有观察；人工决定由脚本模拟，结果不代表真实设备准确率。复现脚本会写入合成数据库，必须使用专用测试库；不调用付费 API。
+
+
+扩展模型选择和研究性自由文字的自编案例、结果与局限见 [2026-11-23 扩展评估](results/2026-11-23-local-model-challenge-summary.md)。自由文字只做独立研究，不作为用户界面、告警或任务依据。

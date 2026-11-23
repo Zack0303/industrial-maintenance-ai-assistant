@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "status": "model_unavailable",
+  "error": "Local model unavailable or returned invalid JSON.",
+  "report_unchanged": true,
+  "review_status": "pending",
+  "hypotheses_count": 1,
+  "note": "Actual loopback service stopped; no database or device action."
+}

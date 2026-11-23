@@ -1,0 +1,165 @@
+{
+  "synthetic": true,
+  "alarm_id": 3,
+  "alarm_equipment": "P-101",
+  "alarm_recovered": true,
+  "investigation_id": "ce10e8e3-e50a-4dd2-9c07-4605434c75c6",
+  "investigation_equipment": "P-101",
+  "scenario_id": "live-alarm-v1",
+  "window_start": "2026-11-23T20:09:40+00:00",
+  "window_end_exclusive": "2026-11-23T20:09:55+00:00",
+  "alarm_evidence_ids": [
+    "live:affc5450b35d:P-101:bearing_temp:006",
+    "live:affc5450b35d:P-101:bearing_temp:007",
+    "live:affc5450b35d:P-101:bearing_temp:008",
+    "live:affc5450b35d:P-101:bearing_temp:009",
+    "live:affc5450b35d:P-101:bearing_temp:010",
+    "live:affc5450b35d:P-101:bearing_temp:011",
+    "live:affc5450b35d:P-101:run_state:006",
+    "live:affc5450b35d:P-101:run_state:007",
+    "live:affc5450b35d:P-101:run_state:008",
+    "live:affc5450b35d:P-101:run_state:009",
+    "live:affc5450b35d:P-101:run_state:010",
+    "live:affc5450b35d:P-101:run_state:011"
+  ],
+  "report_evidence_ids": [
+    "live:affc5450b35d:P-101:bearing_temp:001",
+    "live:affc5450b35d:P-101:bearing_temp:002",
+    "live:affc5450b35d:P-101:bearing_temp:003",
+    "live:affc5450b35d:P-101:bearing_temp:004",
+    "live:affc5450b35d:P-101:bearing_temp:005",
+    "live:affc5450b35d:P-101:bearing_temp:006",
+    "live:affc5450b35d:P-101:bearing_temp:007",
+    "live:affc5450b35d:P-101:bearing_temp:008",
+    "live:affc5450b35d:P-101:bearing_temp:009",
+    "live:affc5450b35d:P-101:bearing_temp:010",
+    "live:affc5450b35d:P-101:bearing_temp:011",
+    "live:affc5450b35d:P-101:bearing_temp:012",
+    "live:affc5450b35d:P-101:bearing_temp:013",
+    "live:affc5450b35d:P-101:bearing_temp:014",
+    "live:affc5450b35d:P-101:bearing_temp:015",
+    "live:affc5450b35d:P-101:run_state:001",
+    "live:affc5450b35d:P-101:run_state:002",
+    "live:affc5450b35d:P-101:run_state:003",
+    "live:affc5450b35d:P-101:run_state:004",
+    "live:affc5450b35d:P-101:run_state:005",
+    "live:affc5450b35d:P-101:run_state:006",
+    "live:affc5450b35d:P-101:run_state:007",
+    "live:affc5450b35d:P-101:run_state:008",
+    "live:affc5450b35d:P-101:run_state:009",
+    "live:affc5450b35d:P-101:run_state:010",
+    "live:affc5450b35d:P-101:run_state:011",
+    "live:affc5450b35d:P-101:run_state:012",
+    "live:affc5450b35d:P-101:run_state:013",
+    "live:affc5450b35d:P-101:run_state:014",
+    "live:affc5450b35d:P-101:run_state:015"
+  ],
+  "manuals": [
+    {
+      "document_id": "MAN-SYN-P100-1.0",
+      "version": "1.0",
+      "model": "SYN-P100",
+      "section_id": "S1",
+      "text": "虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。"
+    }
+  ],
+  "model": "qwen2.5:0.5b",
+  "model_result": {
+    "provider": "local_ollama",
+    "model": "qwen2.5:0.5b",
+    "mode": "report_fact_selection",
+    "verified_semantics": false,
+    "synthetic": true,
+    "equipment_id": "P-101",
+    "scenario_id": "live-alarm-v1",
+    "window_start": "2026-11-23T20:09:40+00:00",
+    "window_end_exclusive": "2026-11-23T20:09:55+00:00",
+    "historical_notice": "仅适用于报告所选时间窗口，不代表设备当前状态。",
+    "selected_observations": [
+      {
+        "observation_id": "OBS-001",
+        "text": "15 bearing temperature samples; range 59.8 to 85.2 degC",
+        "evidence_ids": [
+          "live:affc5450b35d:P-101:bearing_temp:001",
+          "live:affc5450b35d:P-101:bearing_temp:002",
+          "live:affc5450b35d:P-101:bearing_temp:003",
+          "live:affc5450b35d:P-101:bearing_temp:004",
+          "live:affc5450b35d:P-101:bearing_temp:005",
+          "live:affc5450b35d:P-101:bearing_temp:006",
+          "live:affc5450b35d:P-101:bearing_temp:007",
+          "live:affc5450b35d:P-101:bearing_temp:008",
+          "live:affc5450b35d:P-101:bearing_temp:009",
+          "live:affc5450b35d:P-101:bearing_temp:010",
+          "live:affc5450b35d:P-101:bearing_temp:011",
+          "live:affc5450b35d:P-101:bearing_temp:012",
+          "live:affc5450b35d:P-101:bearing_temp:013",
+          "live:affc5450b35d:P-101:bearing_temp:014",
+          "live:affc5450b35d:P-101:bearing_temp:015"
+        ]
+      },
+      {
+        "observation_id": "OBS-002",
+        "text": "Six consecutive running samples exceed fictional 80 degC threshold",
+        "evidence_ids": [
+          "live:affc5450b35d:P-101:bearing_temp:005",
+          "live:affc5450b35d:P-101:bearing_temp:006",
+          "live:affc5450b35d:P-101:bearing_temp:007",
+          "live:affc5450b35d:P-101:bearing_temp:008",
+          "live:affc5450b35d:P-101:bearing_temp:009",
+          "live:affc5450b35d:P-101:bearing_temp:010",
+          "live:affc5450b35d:P-101:run_state:005",
+          "live:affc5450b35d:P-101:run_state:006",
+          "live:affc5450b35d:P-101:run_state:007",
+          "live:affc5450b35d:P-101:run_state:008",
+          "live:affc5450b35d:P-101:run_state:009",
+          "live:affc5450b35d:P-101:run_state:010"
+        ]
+      }
+    ],
+    "unselected_observation_count": 0,
+    "all_unverified_hypotheses": [
+      {
+        "text": "Bearing or measurement chain may need inspection; cause unconfirmed",
+        "supporting_evidence_ids": [
+          "live:affc5450b35d:P-101:bearing_temp:005",
+          "live:affc5450b35d:P-101:bearing_temp:006",
+          "live:affc5450b35d:P-101:bearing_temp:007",
+          "live:affc5450b35d:P-101:bearing_temp:008",
+          "live:affc5450b35d:P-101:bearing_temp:009",
+          "live:affc5450b35d:P-101:bearing_temp:010",
+          "live:affc5450b35d:P-101:run_state:005",
+          "live:affc5450b35d:P-101:run_state:006",
+          "live:affc5450b35d:P-101:run_state:007",
+          "live:affc5450b35d:P-101:run_state:008",
+          "live:affc5450b35d:P-101:run_state:009",
+          "live:affc5450b35d:P-101:run_state:010"
+        ],
+        "contradicting_evidence_ids": [],
+        "status": "unverified"
+      }
+    ],
+    "all_data_quality_findings": [],
+    "all_evidence_gaps": [
+      "No synthetic maintenance records in the 30-day history window",
+      "No independent sensor verification or real maintenance history"
+    ],
+    "applicable_manuals": [
+      {
+        "document_id": "MAN-SYN-P100-1.0",
+        "version": "1.0",
+        "model": "SYN-P100",
+        "section_id": "S1",
+        "text": "虚构示例：复核轴承温度趋势及测点质量，并由工程师按现场程序检查。"
+      }
+    ],
+    "limitations": [
+      "模型可能遗漏重要观察；完整报告仍需人工复核。",
+      "引用存在不证明原始报告结论或手册内容在语义上正确。"
+    ]
+  },
+  "tasks_before_model": 0,
+  "tasks_after_model": 0,
+  "review_decision": "accepted",
+  "synthetic_task_id": "9728ca44-74b9-4345-b086-425772f541ab",
+  "note": "Synthetic data and scripted simulated review; not an actual human decision or industrial diagnosis."
+}

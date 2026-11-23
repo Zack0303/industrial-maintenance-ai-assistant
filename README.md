@@ -28,6 +28,8 @@ A local-first learning prototype that helps a maintenance engineer find relevant
 
 **本地数据安全：** 启动脚本首次生成仅保存在本机、被 Git 忽略的模拟数据库密码；二进制实验模型和压缩轨迹不随仓库分发。旧版数据库卷不会删除，见 [演示说明](docs/quickstart-zh.md)。
 
+**模型扩展评估：** [12 个合成选择/缺失案例与 7 例研究性自由文字](evaluation/industrial/results/2026-11-23-local-model-challenge-summary.md)。自由文字出现未受证据支持的时间和当前状态描述，未接入用户流程。
+
 **最新端到端评估：** [7 个合成场景与本地模型](evaluation/industrial/results/2026-11-23-evaluation-summary.md) · [演示与面试讲解](docs/interview-demo-zh.md)。模型仅选择报告中既有观察，非已验证的根因诊断。
 
 **分享版本验证：** [配置与完整合成集成检查](evaluation/industrial/results/2026-11-22-sharing-verification.md)；不包含机器学习二进制模型。

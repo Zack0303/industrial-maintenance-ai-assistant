@@ -19,6 +19,7 @@ class FactSelectionTests(unittest.TestCase):
         self.assertEqual(view['selected_observations'][0]['text'],self.report['observations'][0]['text'])
         self.assertEqual(view['selected_observations'][0]['evidence_ids'],self.report['observations'][0]['evidence_ids'])
         self.assertEqual(view['all_evidence_gaps'],self.report['gaps'])
+        self.assertEqual(view['applicable_manuals'],self.report['document_evidence'])
         self.assertEqual(view['all_unverified_hypotheses'],self.report['hypotheses'])
         self.assertGreater(view['unselected_observation_count'],0)
         self.assertFalse(view['verified_semantics'])
@@ -49,3 +50,13 @@ class FactSelectionTests(unittest.TestCase):
         opener=Opener({'selected_observation_ids':['OBS-001'],'extra_fact':'invented'})
         with patch('industrial_mvp.narrative.urllib.request.build_opener',return_value=opener):
             with self.assertRaises(ExplanationError):select_observations_local(self.report,'local-model:1')
+
+    def test_conflict_and_missing_manual_are_preserved(self):
+        report=copy.deepcopy(self.report)
+        report['document_evidence']=[]
+        report['hypotheses']=[]
+        report['gaps'].extend(['Synthetic manual lookup failed','Rule-analysis tool disagreed with selected evidence'])
+        view=selected_report_view(report,['OBS-001'],'local_ollama','test')
+        self.assertEqual(view['applicable_manuals'],[])
+        self.assertEqual(view['all_unverified_hypotheses'],[])
+        self.assertEqual(view['all_evidence_gaps'],report['gaps'])

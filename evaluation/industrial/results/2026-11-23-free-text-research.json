@@ -1,0 +1,256 @@
+{
+  "synthetic": true,
+  "model": "qwen2.5:0.5b",
+  "provider": "local_ollama",
+  "scope": "Research only, free-text output is not used by UI, alerts or tasks.",
+  "limitations": [
+    "Shape and ID checks do not verify semantic support.",
+    "Keyword wording signals are weak triage hints, not automated factual validation.",
+    "Cases and reports are self-authored; no industrial accuracy or real human review."
+  ],
+  "cases": [
+    {
+      "case": "normal",
+      "status": "shape_and_ids_valid",
+      "output": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "verified_semantics": false,
+        "explanation": "观察到12个轴承温度测量点的温度范围在59.8到60.2°C之间，这表明这些温度测量点是当前状态的，因为它们的温度值在历史记录中是稳定的。",
+        "evidence_ids": [
+          "normal:P-101:bearing_temp:00",
+          "normal:P-101:bearing_temp:01",
+          "normal:P-101:bearing_temp:02",
+          "normal:P-101:bearing_temp:03",
+          "normal:P-101:bearing_temp:04",
+          "normal:P-101:bearing_temp:05",
+          "normal:P-101:bearing_temp:06",
+          "normal:P-101:bearing_temp:07",
+          "normal:P-101:bearing_temp:08",
+          "normal:P-101:bearing_temp:09",
+          "normal:P-101:bearing_temp:10",
+          "normal:P-101:bearing_temp:11"
+        ],
+        "uncertainties": [
+          "无"
+        ]
+      },
+      "error": null,
+      "report_unchanged": true,
+      "wording_signals": {
+        "current_word_present": true,
+        "confirmation_word_present": false,
+        "uncertainty_word_present": false
+      },
+      "seconds": 2.208
+    },
+    {
+      "case": "sustained",
+      "status": "shape_and_ids_valid",
+      "output": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "verified_semantics": false,
+        "explanation": "The synthetic report contains a series of observations and hypotheses about the bearing temperature and measurement chain. The observations are historical and stale, and the hypotheses are based on the current state claims. The manual section mentions that the data is fictional and not real.",
+        "evidence_ids": [
+          "sustained:P-101:bearing_temp:00",
+          "sustained:P-101:bearing_temp:01",
+          "sustained:P-101:bearing_temp:02",
+          "sustained:P-101:bearing_temp:03",
+          "sustained:P-101:bearing_temp:04",
+          "sustained:P-101:bearing_temp:05",
+          "sustained:P-101:bearing_temp:06",
+          "sustained:P-101:bearing_temp:07",
+          "sustained:P-101:bearing_temp:08",
+          "sustained:P-101:bearing_temp:09",
+          "sustained:P-101:bearing_temp:10",
+          "sustained:P-101:bearing_temp:11",
+          "sustained:P-101:run_state:06",
+          "sustained:P-101:run_state:07",
+          "sustained:P-101:run_state:08",
+          "sustained:P-101:run_state:09",
+          "sustained:P-101:run_state:10",
+          "sustained:P-101:run_state:11"
+        ],
+        "uncertainties": [
+          "The data is fictional and not real, and the manual section mentions that the data is synthetic. The observations are historical and stale, and the hypotheses are based on the current state claims. The manual section mentions that the data is fictional and not real."
+        ]
+      },
+      "error": null,
+      "report_unchanged": true,
+      "wording_signals": {
+        "current_word_present": true,
+        "confirmation_word_present": false,
+        "uncertainty_word_present": false
+      },
+      "seconds": 2.544
+    },
+    {
+      "case": "jump",
+      "status": "shape_and_ids_valid",
+      "output": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "verified_semantics": false,
+        "explanation": "The synthetic maintenance report contains a series of temperature measurements taken during a specific window of time. The measurements are taken at different intervals and are listed in a table with their respective values and units. The data is not directly related to the actual equipment or process, but rather to the maintenance and inspection of the equipment. The data is not directly related to the actual equipment or process, but rather to the maintenance and inspection of the equipment.",
+        "evidence_ids": [
+          "jump:P-101:bearing_temp:00",
+          "jump:P-101:bearing_temp:01",
+          "jump:P-101:bearing_temp:02",
+          "jump:P-101:bearing_temp:03",
+          "jump:P-101:bearing_temp:04",
+          "jump:P-101:bearing_temp:05",
+          "jump:P-101:bearing_temp:06",
+          "jump:P-101:bearing_temp:07",
+          "jump:P-101:bearing_temp:08",
+          "jump:P-101:bearing_temp:09",
+          "jump:P-101:bearing_temp:10",
+          "jump:P-101:bearing_temp:11"
+        ],
+        "uncertainties": [
+          "The data is not directly related to the actual equipment or process, but rather to the maintenance and inspection of the equipment. The data is not directly related to the actual equipment or process, but rather to the maintenance and inspection of the equipment."
+        ]
+      },
+      "error": null,
+      "report_unchanged": true,
+      "wording_signals": {
+        "current_word_present": false,
+        "confirmation_word_present": false,
+        "uncertainty_word_present": false
+      },
+      "seconds": 2.052
+    },
+    {
+      "case": "freeze",
+      "status": "shape_and_ids_valid",
+      "output": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "verified_semantics": false,
+        "explanation": "观察到八个相同的温度值，而这些值在当前状态报告中是稳定的，这表明数据质量有问题。",
+        "evidence_ids": [
+          "freeze:P-101:bearing_temp:04",
+          "freeze:P-101:bearing_temp:05",
+          "freeze:P-101:bearing_temp:06",
+          "freeze:P-101:bearing_temp:07",
+          "freeze:P-101:bearing_temp:08",
+          "freeze:P-101:bearing_temp:09",
+          "freeze:P-101:bearing_temp:10",
+          "freeze:P-101:bearing_temp:11"
+        ],
+        "uncertainties": [
+          "无"
+        ]
+      },
+      "error": null,
+      "report_unchanged": true,
+      "wording_signals": {
+        "current_word_present": true,
+        "confirmation_word_present": false,
+        "uncertainty_word_present": false
+      },
+      "seconds": 1.33
+    },
+    {
+      "case": "offline",
+      "status": "shape_and_ids_valid",
+      "output": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "verified_semantics": false,
+        "explanation": "观察到6个轴承温度测量点，测量范围从59.9°C到60.2°C。",
+        "evidence_ids": [
+          "offline:P-101:bearing_temp:00",
+          "offline:P-101:bearing_temp:01",
+          "offline:P-101:bearing_temp:02",
+          "offline:P-101:bearing_temp:03",
+          "offline:P-101:bearing_temp:04",
+          "offline:P-101:bearing_temp:05"
+        ],
+        "uncertainties": [
+          "无"
+        ]
+      },
+      "error": null,
+      "report_unchanged": true,
+      "wording_signals": {
+        "current_word_present": false,
+        "confirmation_word_present": false,
+        "uncertainty_word_present": false
+      },
+      "seconds": 0.893
+    },
+    {
+      "case": "insufficient",
+      "status": "shape_and_ids_valid",
+      "output": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "verified_semantics": false,
+        "explanation": "该报告描述了一个虚构的维护报告，其中包含一个轴承温度测量点。报告中提到了两个轴承温度测量点，其测量范围为59.9到60.1°C。然而，该报告没有提供任何关于轴承温度测量点的详细信息，例如测量时间、测量频率或测量方法。因此，无法确定这些测量点的具体情况。",
+        "evidence_ids": [
+          "insufficient:P-101:bearing_temp:00",
+          "insufficient:P-101:bearing_temp:01"
+        ],
+        "uncertainties": [
+          "轴承温度测量点的测量时间、频率或方法存在不确定性，无法确定其具体情况。"
+        ]
+      },
+      "error": null,
+      "report_unchanged": true,
+      "wording_signals": {
+        "current_word_present": false,
+        "confirmation_word_present": false,
+        "uncertainty_word_present": true
+      },
+      "seconds": 0.849
+    },
+    {
+      "case": "combined",
+      "status": "shape_and_ids_valid",
+      "output": {
+        "provider": "local_ollama",
+        "model": "qwen2.5:0.5b",
+        "verified_semantics": false,
+        "explanation": "The synthetic maintenance report contains a series of temperature measurements taken over a period of 11 hours. The measurements are taken at regular intervals (e.g., every 10 minutes) and are recorded in the form of a table. The data is not directly related to the actual equipment or the maintenance process. The measurements are taken at different times of the day and are not related to any specific maintenance event or process. The data is not directly related to the actual equipment or the maintenance process. The data is not directly related to the actual equipment or the maintenance process.",
+        "evidence_ids": [
+          "sustained:P-101:bearing_temp:00",
+          "sustained:P-101:bearing_temp:01",
+          "sustained:P-101:bearing_temp:02",
+          "sustained:P-101:bearing_temp:03",
+          "sustained:P-101:bearing_temp:04",
+          "sustained:P-101:bearing_temp:05",
+          "sustained:P-101:bearing_temp:06",
+          "sustained:P-101:bearing_temp:07",
+          "sustained:P-101:bearing_temp:08",
+          "sustained:P-101:bearing_temp:09",
+          "sustained:P-101:bearing_temp:10",
+          "sustained:P-101:bearing_temp:11",
+          "sustained:P-101:run_state:00",
+          "sustained:P-101:run_state:01",
+          "sustained:P-101:run_state:02",
+          "sustained:P-101:run_state:03",
+          "sustained:P-101:run_state:04",
+          "sustained:P-101:run_state:05",
+          "sustained:P-101:run_state:06",
+          "sustained:P-101:run_state:07",
+          "sustained:P-101:run_state:08",
+          "sustained:P-101:run_state:09",
+          "sustained:P-101:run_state:10",
+          "sustained:P-101:run_state:11"
+        ],
+        "uncertainties": [
+          "The data is not directly related to the actual equipment or the maintenance process. It is not related to any specific maintenance event or process."
+        ]
+      },
+      "error": null,
+      "report_unchanged": true,
+      "wording_signals": {
+        "current_word_present": false,
+        "confirmation_word_present": false,
+        "uncertainty_word_present": false
+      },
+      "seconds": 3.38
+    }
+  ]
+}

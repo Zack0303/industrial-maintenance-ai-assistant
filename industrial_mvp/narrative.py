@@ -160,6 +160,7 @@ def selected_report_view(report, selected_ids, provider, model=None):
             'selected_observations':selected,'unselected_observation_count':len(catalog)-len(selected),
             'all_unverified_hypotheses':bundle['hypotheses'],
             'all_data_quality_findings':bundle['quality_findings'],'all_evidence_gaps':bundle['gaps'],
+            'applicable_manuals':bundle['manuals'],
             'limitations':['模型可能遗漏重要观察；完整报告仍需人工复核。',
                            '引用存在不证明原始报告结论或手册内容在语义上正确。']}
 

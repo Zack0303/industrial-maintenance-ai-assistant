@@ -230,8 +230,24 @@ if report:
             st.error('解读不可用 / Explanation unavailable: {}'.format(str(exc)))
     explanation=st.session_state.get('industrial_explanation')
     if explanation:
-        st.warning('解读内容未验证语义，也不能证明根因；请逐条核对来源。 / Explanation is unverified.')
-        st.json(explanation)
+        st.warning('此视图不确认根因；请核对完整报告、来源和缺口。 / Review the full report and sources.')
+        if explanation.get('mode')=='report_fact_selection':
+            st.markdown('**模型选中的已有观察 / Existing observations selected by the model**')
+            for item in explanation['selected_observations']:
+                st.text(item['text'])
+                st.caption('观察 {} · 关联记录 {}'.format(item['observation_id'],len(item['evidence_ids'])))
+            omitted=explanation['unselected_observation_count']
+            if omitted:
+                st.warning('模型未选择 {} 条观察；请在上方完整报告中逐条核查，不能据此忽略。'.format(omitted))
+            else:
+                st.caption('模型已选择本报告的全部观察；这不证明内容正确或证据充分。')
+            st.caption('数据质量、待确认假设和缺口保持与原报告一致；适用手册可在上方证据区核对。')
+        else:
+            st.text(explanation['explanation'])
+            for item in explanation['uncertainties']: st.text('• '+item)
+            st.caption('固定模板，未使用大模型；引用及完整报告请在上方核对。')
+        with st.expander('解读来源和详情 / Explanation details'):
+            st.json(explanation)
     if not current:
         st.subheader('模拟人工复核 / Simulated human review')
         with st.form('review'):
