@@ -29,3 +29,7 @@ Saved output: [offline evidence audit](results/2026-11-21-evidence-audit.json). 
 2026-11-21 新增并存场景：在持续高温合成数据前段注入孤立跳变。七类场景从 MQTT 到报告回归均通过；独立字段/引用核对 7/7 通过。并存场景在保留未确认的高温候选时将跳变记录排除在其支持证据之外。结果、预期和原始合成输入见 [七场景结果](results/2026-11-21-combined-scenarios.json) 和 [证据核对](results/2026-11-21-combined-audit.json)。这是开发者自编场景，不代表真实准确率。
 
 七个场景的模拟复核决定、请求重放及模拟任务结果也已逐例保存；脚本预设决定，不是真实工程师审核。复现命令和记录见 [逐例模拟复核](results/2026-11-21-scenario-reviews.md)。
+
+## 2026-11-23 同次本地模型链路
+
+[评估说明](results/2026-11-23-evaluation-summary.md)与[完整结果](results/2026-11-23-end-to-end-local-model.json)记录七类自编合成场景；[有限证据核对](results/2026-11-23-evidence-audit.json)和[实时告警到界面及模型](results/2026-11-23-live-ui-model.json)分别保存。模型只选择已有观察；人工决定由脚本模拟，结果不代表真实设备准确率。复现脚本会写入合成数据库，必须使用专用测试库；不调用付费 API。

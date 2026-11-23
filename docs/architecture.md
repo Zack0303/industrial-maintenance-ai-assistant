@@ -37,3 +37,7 @@ flowchart LR
 ```
 
 This is a target only. The current industrial workflow does not run a machine-learning anomaly model or LLM. Existing embedding retrieval is a separate legacy document feature. See [ML experiment plan](ml-anomaly-plan.md) for leakage prevention, quality gating, test criteria and limits.
+
+## 2026-11-23 combined synthetic evaluation
+
+The existing architecture was exercised in one isolated run from synthetic MQTT to MCP/LangGraph reports, actual local Ollama observation selection, and separately scripted simulated reviews/tasks. A separate Streamlit AppTest exercised the current-time alarm-to-investigation-to-local-model-to-simulated-review path. This is validation of existing boundaries, not an additional model-driven diagnostic or production deployment. See [evaluation](../evaluation/industrial/results/2026-11-23-evaluation-summary.md).
