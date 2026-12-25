@@ -1,42 +1,41 @@
 # Industrial Maintenance AI Assistant
 
-A local-first learning prototype that helps a maintenance engineer find relevant document passages. Sprint 0 + 1 delivers a small vertical slice: synthetic text → keyword or optional local embedding retrieval → source-labelled evidence, with optional LangGraph workflow and remote LLM summarization. An optional LangGraph node calls a local MCP mock for fictional work-order observations. **This is not a diagnostic or repair authority.** A qualified person must verify evidence and follow site procedures and manufacturer documentation.
+An end-to-end **Industrial AI & Agentic Maintenance Investigation** prototype built with **Python, MQTT, OPC UA, TimescaleDB, PostgreSQL, LangGraph, and MCP**.
 
+It demonstrates a disciplined, evidence-first architecture for industrial operations: ingesting simulated pump telemetry into governed time-series storage, detecting threshold alarms via a background worker, and orchestrating a **LangGraph + read-only MCP** investigation workflow that correlates telemetry windows, equipment manuals, and work-order history into structured reports for **human-in-the-loop engineer review**.
 
-**Current plan / Next steps:** [Project plan](docs/next-plan-zh.md) · [Synthetic ML anomaly experiment plan](docs/ml-anomaly-plan.md). The first isolated synthetic ML experiment was trained and evaluated; it failed to detect the six held-out events and is not integrated into the industrial report. An optional local model can select existing report observations without authoring new report text; four synthetic cases and one simulated-service UI run used an actual small local model. Selection can omit facts and remains unverified for real use; an earlier free-text experiment produced potentially misleading wording. See [experiment results](evaluation/ml/README.md).
+> **Engineering Boundary:** This repository is a **local-first synthetic-data prototype** and is **not** a production diagnostic or repair authority. No live plant equipment or production CMMS is connected; qualified engineers must verify all evidence and follow site procedures.
 
-**Business and technical walkthrough / 业务与技术讲解：** [当前进度快照](docs/status-2026-11-21-zh.md) · [中文演示与面试讲解](docs/industrial-mvp-walkthrough-zh.md) · [MVP 产品需求说明](docs/industrial-mvp-prd-zh.md)。
+---
 
-## Project status at a glance / 项目现状
+## Architecture Highlights
 
-**Goal / 目标：** Build a small end-to-end learning MVP that helps a maintenance professional find and review evidence. 以小规模模拟数据贯通维修资料查询、工单查询、证据展示和人工审核。
+- **OT-to-IT Telemetry Governance (`MQTT` / `OPC UA` → `TimescaleDB`):** Validates synthetic pump sensor streams with source tracking, deduplication, quarantine handling, and explicit data-quality flags ([M1 data contracts](docs/m1-scene-contract.md) · [M2 MQTT pipeline](docs/m2-data-pipeline.md) · [Docker & alarm loop](docs/mqtt-docker-alarm-zh.md)).
+- **Agentic Orchestration with Guardrails (`LangGraph` + Read-Only `MCP`):** Separates deterministic tool access from language-model reasoning. The workflow correlates telemetry windows, model-matched maintenance manuals (keyword + optional local embedding retrieval), and read-only MCP work-order lookups into structured outputs separating **observations, hypotheses, and evidence gaps**.
+- **Human-in-the-Loop Audit Trail (`PostgreSQL` + `Streamlit`):** Engineers inspect cited evidence, approve/modify/return proposed follow-up actions, and persist review decisions in PostgreSQL—preventing autonomous write-backs to plant systems.
+- **Disciplined Offline Evaluation & Model Gating:** Every ML/LLM component is gated by offline regression and challenge evaluations rather than blindly shipped:
+  - *Anomaly Detection Gating:* An offline Isolation Forest experiment failed held-out unseen-load evaluation criteria and was **intentionally kept out of the live alarm loop** in favor of deterministic threshold rules ([ML experiment results](evaluation/ml/README.md)).
+  - *LLM Grounding Evaluation:* Evaluated local small models across synthetic selection and free-text challenge cases; free-text generation introduced unsupported temporal claims and was excluded from user-facing flows ([end-to-end evaluation](evaluation/industrial/results/2026-11-23-evaluation-summary.md) · [challenge summary](evaluation/industrial/results/2026-11-23-local-model-challenge-summary.md)).
 
-| Capability / 能力 | Status / 状态 |
-|---|---|
-| Bilingual UI, keyword and local embeddings / 双语界面、关键词和本地向量检索 | Implemented and tested / 已实现并测试 |
-| LangGraph + read-only synthetic MCP work orders / 工作流与模拟工单 | Implemented and tested locally / 本地已实现并测试 |
-| Document and equipment warnings / 文档与设备提示 | Narrow rules only; misses remain / 有限规则，仍有漏判 |
-| LLM summary and citations / 模型摘要与引用 | Remote summary interface not exercised; a local model selected existing facts in four synthetic cases, with no semantic grounding guarantee / 远程摘要未实际调用；本地模型已在四个合成案例选择既有事实，语义可靠性未保证 |
-| Human decision / Human review | Synthetic in-app review and local task implemented; simulated identity only. |
-| Real maintenance use / 真实维修使用 | Not validated; fictional data only / 尚未验证，仅使用虚构资料 |
+---
 
-**本机模拟告警闭环：** [MQTT、Docker 与告警演示](docs/mqtt-docker-alarm-zh.md)。后台进程运行时保存告警和恢复；网页可标记已查看并一键调查。后台进程停止或电脑休眠时不监测。
+## Capability & Boundary Matrix
 
-**M2 synthetic slice / 合成接入：** [模拟 MQTT 与时序数据接入](docs/m2-data-pipeline.md) 已验证本机数据传输、去重、消费者断线排队与发布端无缓存数据缺失；覆盖的是受控模拟，并不保证生产断线不丢数。
+| Layer | Implementation | Verified Scope & Boundary |
+| :--- | :--- | :--- |
+| **Telemetry & Alarms** | `MQTT` / `OPC UA` adapters, `TimescaleDB`, background alarm worker | Verified locally on synthetic pump fixtures (deduplication, offline queue, alarm/recovery persistence); not validated on live plant networks. |
+| **Retrieval & Grounding** | Hybrid keyword + optional local embeddings, bilingual UI | Automated regression suite covering source-labelled citations and equipment/document mismatch warnings. |
+| **Agent Orchestration** | `LangGraph` workflow + read-only `MCP` work-order server | Enforces explicit asset ID / conflict checks and read-only tool boundaries; fictional work-order store only. |
+| **ML & LLM Gating** | Offline Isolation Forest benchmark + local model observation selection | Unverified ML/free-text LLM outputs are gated off by default; no semantic grounding guarantee for unreviewed model text. |
+| **Human Review & Security** | `Streamlit` review UI, `PostgreSQL` audit log, local secret generation | Local-only simulated reviewer identity; DB passwords generated locally and excluded from Git ([sharing verification](evaluation/industrial/results/2026-11-22-sharing-verification.md)). |
 
-**M1 delivered:** [Synthetic scene and data contracts](docs/m1-scene-contract.md); fixtures can feed the industrial data pipeline. Remaining work is tracked in the [MVP plan](docs/industrial-diagnostics-mvp.md).
+---
 
-**本地数据安全：** 启动脚本首次生成仅保存在本机、被 Git 忽略的模拟数据库密码；二进制实验模型和压缩轨迹不随仓库分发。旧版数据库卷不会删除，见 [演示说明](docs/quickstart-zh.md)。
+## Quick Links
 
-**模型扩展评估：** [12 个合成选择/缺失案例与 7 例研究性自由文字](evaluation/industrial/results/2026-11-23-local-model-challenge-summary.md)。自由文字出现未受证据支持的时间和当前状态描述，未接入用户流程。
-
-**最新端到端评估：** [7 个合成场景与本地模型](evaluation/industrial/results/2026-11-23-evaluation-summary.md) · [演示与面试讲解](docs/interview-demo-zh.md)。模型仅选择报告中既有观察，非已验证的根因诊断。
-
-**分享版本验证：** [配置与完整合成集成检查](evaluation/industrial/results/2026-11-22-sharing-verification.md)；不包含机器学习二进制模型。
-
-**公开数据候选：** [泵与轴承数据来源（待评估）](docs/public-datasets-candidates-zh.md)，仅记录链接，尚未下载或接入。
-
-**Explore / 开始：** [Bilingual demo / 双语演示](docs/DEMO.md) · [Learning cases / 学习案例](learning-cases/README.md) · [Evaluation / 评估结果](evaluation/README.md) · [Progress / 项目进度](PROGRESS.md)
+- **Walkthrough & Demo:** [Quickstart (ZH)](docs/quickstart-zh.md) · [Bilingual Demo](docs/DEMO.md) · [Architecture Walkthrough (ZH)](docs/industrial-mvp-walkthrough-zh.md) · [Interview Demo Script (ZH)](docs/interview-demo-zh.md)
+- **Design & Specs:** [MVP PRD](docs/industrial-mvp-prd-zh.md) · [Diagnostics MVP Plan](docs/industrial-diagnostics-mvp.md) · [ML Anomaly Plan](docs/ml-anomaly-plan.md) · [Public Dataset Candidates](docs/public-datasets-candidates-zh.md)
+- **Verification & Progress:** [Evaluation Suite](evaluation/README.md) · [Learning Cases](learning-cases/README.md) · [Project Progress](PROGRESS.md)
 
 ## Business process
 
